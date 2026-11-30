@@ -180,6 +180,7 @@ export function VendingMachineList() {
         title="Delete Vending Machine"
       />
       <div className="flex flex-col w-full md:gap-4 gap-2">
+        <h1 className="text-2xl">Vending Machines</h1>
         <Table
           columns={columns}
           id="vending-machine-list"
