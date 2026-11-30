@@ -88,102 +88,104 @@ export function VendingMachineEditForm({ id }: { id: number }) {
   };
 
   return (
-    <form className="flex flex-col md:gap-4 gap-2" id={uid} onSubmit={(e) => handleSubmit(e)}>
-      <div className="lg:w-1/2 w-full lg:pr-2 pr-0">
-        <TextInput
-          id="name"
-          label="Vending Machine Name"
-          name="name"
-          onChange={setName}
-          placeholder="Give a name or label to this Vending Machine"
-          required
-          value={name}
-        />
-      </div>
-      <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
-        <TextInput
-          id="manufacturer"
-          label="Manufacturer"
-          name="manufacturer"
-          onChange={setManufacturer}
-          value={manufacturer}
-        />
-        <TextInput id="model" label="Model" name="model" onChange={setModel} value={model} />
-        <TextInput
-          id="serialNumber"
-          label="Serial Number"
-          name="serialNumber"
-          onChange={setSerialNumber}
-          value={serialNumber}
-        />
-      </div>
+    <div className="flex flex-col md:gap-4 gap-2">
+      <h1 className="text-2xl">Edit Vending Machine</h1>
+      <form className="flex flex-col md:gap-4 gap-2" id={uid} onSubmit={(e) => handleSubmit(e)}>
+        <div className="lg:w-1/2 w-full lg:pr-2 pr-0">
+          <TextInput
+            id="name"
+            label="Vending Machine Name"
+            name="name"
+            onChange={setName}
+            placeholder="Give a name or label to this Vending Machine"
+            required
+            value={name}
+          />
+        </div>
+        <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
+          <TextInput
+            id="manufacturer"
+            label="Manufacturer"
+            name="manufacturer"
+            onChange={setManufacturer}
+            value={manufacturer}
+          />
+          <TextInput id="model" label="Model" name="model" onChange={setModel} value={model} />
+          <TextInput
+            id="serialNumber"
+            label="Serial Number"
+            name="serialNumber"
+            onChange={setSerialNumber}
+            value={serialNumber}
+          />
+        </div>
+        <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
+          <Checkbox
+            id="hasTapReader"
+            label="Has Tap Reader"
+            name="hasTapReader"
+            onChange={setHasTapReader}
+            value={hasTapReader}
+          />
+          <Checkbox
+            id="acceptsCash"
+            label="Accepts Cash"
+            name="acceptsCash"
+            onChange={setAcceptsCash}
+            value={acceptsCash}
+          />
+        </div>
+        <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
+          <Select
+            id="location"
+            label="Location"
+            name="location"
+            onChange={(e) => setLocationId(Number(e.target.value))}
+            options={locationIdOptions}
+            required
+            selectOptionValue={-1}
+            value={locationId}
+          />
+          <Select
+            id="status"
+            label="Status"
+            name="status"
+            onChange={(e) => setStatusId(Number(e.target.value))}
+            options={statusOptions}
+            required
+            selectOptionValue={-1}
+            value={statusId}
+          />
+          <Select
+            id="type"
+            label="Type"
+            name="type"
+            onChange={(e) => setTypeId(Number(e.target.value))}
+            options={typeOptions}
+            required
+            selectOptionValue={-1}
+            value={typeId}
+          />
+          <Select
+            id="ownership"
+            label="Ownership Type"
+            name="ownership"
+            onChange={(e) => setOwnershipId(Number(e.target.value))}
+            options={ownershipOptions}
+            required
+            selectOptionValue={-1}
+            value={ownershipId}
+          />
+        </div>
 
-      <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
-        <Checkbox
-          id="hasTapReader"
-          label="Has Tap Reader"
-          name="hasTapReader"
-          onChange={setHasTapReader}
-          value={hasTapReader}
+        <TextArea id="notes" label="Notes" name="notes" onChange={setNotes} value={notes} />
+        <Button
+          disabled={updateVendingMachine.isPending}
+          form={uid}
+          label={updateVendingMachine.isPending ? "Updating" : "Update"}
+          type="submit"
         />
-        <Checkbox
-          id="acceptsCash"
-          label="Accepts Cash"
-          name="acceptsCash"
-          onChange={setAcceptsCash}
-          value={acceptsCash}
-        />
-      </div>
-      <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
-        <Select
-          id="location"
-          label="Location"
-          name="location"
-          onChange={(e) => setLocationId(Number(e.target.value))}
-          options={locationIdOptions}
-          required
-          selectOptionValue={-1}
-          value={locationId}
-        />
-        <Select
-          id="status"
-          label="Status"
-          name="status"
-          onChange={(e) => setStatusId(Number(e.target.value))}
-          options={statusOptions}
-          required
-          selectOptionValue={-1}
-          value={statusId}
-        />
-        <Select
-          id="type"
-          label="Type"
-          name="type"
-          onChange={(e) => setTypeId(Number(e.target.value))}
-          options={typeOptions}
-          required
-          selectOptionValue={-1}
-          value={typeId}
-        />
-        <Select
-          id="ownership"
-          label="Ownership Type"
-          name="ownership"
-          onChange={(e) => setOwnershipId(Number(e.target.value))}
-          options={ownershipOptions}
-          required
-          selectOptionValue={-1}
-          value={ownershipId}
-        />
-      </div>
-
-      <TextArea id="notes" label="Notes" name="notes" onChange={setNotes} value={notes} />
-      <Button
-        disabled={updateVendingMachine.isPending}
-        form={uid}
-        label={updateVendingMachine.isPending ? "Updating" : "Update"}
-        type="submit"
-      />
-    </form>
+      </form>
+    </div>
   );
 }

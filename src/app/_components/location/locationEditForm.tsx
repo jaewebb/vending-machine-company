@@ -107,140 +107,143 @@ export function LocationEditForm({ id }: { id: number }) {
   };
 
   return (
-    <form className="flex flex-col md:gap-4 gap-2" id={uid} onSubmit={(e) => handleSubmit(e)}>
-      <div className="lg:w-1/2 w-full 2xl:pr-2 pr-0">
-        <TextInput
-          id="name"
-          label="Location Name"
-          name="name"
-          onChange={setName}
-          placeholder="Give a name or label to this location"
-          required
-          value={name}
-        />
-      </div>
-
-      <div className="flex 3xl:flex-row flex-col md:gap-4 gap-2">
-        <div className="flex lg:flex-row flex-col md:gap-4 gap-2 3xl:w-2/3 w-full">
-          <div className="flex sm:flex-row flex-col md:gap-4 gap-2 3xl:w-2/3 lg:w-1/2 w-full">
-            <TextInput
-              id="unitSuite"
-              label="Unit/Suite"
-              name="unitSuite"
-              onChange={setUnitSuite}
-              value={unitSuite}
-            />
-            <TextInput
-              id="streetNumber"
-              label="Street Number"
-              name="streetNumber"
-              onChange={setStreetNumber}
-              required
-              value={streetNumber}
-            />
-          </div>
-          <div className="3xl:w-1/3 lg:w-1/2 w-full">
-            <TextInput
-              id="streetName"
-              label="Street Name"
-              name="streetName"
-              onChange={setStreetName}
-              required
-              value={streetName}
-            />
-          </div>
-        </div>
-        <div className="flex sm:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full 3xl:pr-0 2xl:pr-2 pr-0">
-          <TextInput id="suffix" label="Suffix" name="suffix" onChange={setSuffix} value={suffix} />
+    <div className="flex flex-col md:gap-4 gap-2">
+      <h1 className="text-2xl">Edit Location</h1>
+      <form className="flex flex-col md:gap-4 gap-2" id={uid} onSubmit={(e) => handleSubmit(e)}>
+        <div className="lg:w-1/2 w-full 2xl:pr-2 pr-0">
           <TextInput
-            id="floorLevel"
-            label="Floor/Level"
-            name="floorLevel"
-            onChange={setFloorLevel}
-            value={floorLevel}
+            id="name"
+            label="Location Name"
+            name="name"
+            onChange={setName}
+            placeholder="Give a name or label to this location"
+            required
+            value={name}
           />
         </div>
-      </div>
 
-      <div className="flex 2xl:flex-row flex-col md:gap-4 gap-2">
-        <div className="flex lg:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full">
-          <TextInput id="city" label="City" name="city" onChange={setCity} required value={city} />
+        <div className="flex 3xl:flex-row flex-col md:gap-4 gap-2">
+          <div className="flex lg:flex-row flex-col md:gap-4 gap-2 3xl:w-2/3 w-full">
+            <div className="flex sm:flex-row flex-col md:gap-4 gap-2 3xl:w-2/3 lg:w-1/2 w-full">
+              <TextInput
+                id="unitSuite"
+                label="Unit/Suite"
+                name="unitSuite"
+                onChange={setUnitSuite}
+                value={unitSuite}
+              />
+              <TextInput
+                id="streetNumber"
+                label="Street Number"
+                name="streetNumber"
+                onChange={setStreetNumber}
+                required
+                value={streetNumber}
+              />
+            </div>
+            <div className="3xl:w-1/3 lg:w-1/2 w-full">
+              <TextInput
+                id="streetName"
+                label="Street Name"
+                name="streetName"
+                onChange={setStreetName}
+                required
+                value={streetName}
+              />
+            </div>
+          </div>
+          <div className="flex sm:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full 3xl:pr-0 2xl:pr-2 pr-0">
+            <TextInput id="suffix" label="Suffix" name="suffix" onChange={setSuffix} value={suffix} />
+            <TextInput
+              id="floorLevel"
+              label="Floor/Level"
+              name="floorLevel"
+              onChange={setFloorLevel}
+              value={floorLevel}
+            />
+          </div>
+        </div>
 
-          {country === Country.Canada && (
+        <div className="flex 2xl:flex-row flex-col md:gap-4 gap-2">
+          <div className="flex lg:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full">
+            <TextInput id="city" label="City" name="city" onChange={setCity} required value={city} />
+
+            {country === Country.Canada && (
+              <Select
+                id="province"
+                label="Province/Territory"
+                name="province"
+                onChange={(e) => handleSetProvince(e.target.value)}
+                options={[
+                  { id: 1, label: "Provinces", options: provinces },
+                  { id: 2, label: "Territories", options: territories },
+                ]}
+                value={province}
+              />
+            )}
+            {country === Country.UnitedStates && (
+              <Select
+                id="state"
+                label="State"
+                name="state"
+                onChange={(e) => handleSetState(e.target.value)}
+                options={states}
+                value={state}
+              />
+            )}
+          </div>
+          <div className="flex lg:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full">
             <Select
-              id="province"
-              label="Province/Territory"
-              name="province"
-              onChange={(e) => handleSetProvince(e.target.value)}
+              id="country"
+              label="Country"
+              name="country"
+              onChange={(e) => handleSetCountry(e.target.value)}
               options={[
-                { id: 1, label: "Provinces", options: provinces },
-                { id: 2, label: "Territories", options: territories },
+                { label: "Canada", value: "CA" },
+                { label: "United States", value: "US" },
               ]}
-              value={province}
+              value={country}
             />
-          )}
-          {country === Country.UnitedStates && (
-            <Select
-              id="state"
-              label="State"
-              name="state"
-              onChange={(e) => handleSetState(e.target.value)}
-              options={states}
-              value={state}
-            />
-          )}
+
+            {country === Country.Canada && (
+              <TextInput
+                id="postalCode"
+                label="Postal Code"
+                name="postalCode"
+                onChange={handleSetPostalCode}
+                required
+                value={postalCode}
+              />
+            )}
+
+            {country === Country.UnitedStates && (
+              <TextInput
+                id="zip"
+                label="Zip Code"
+                name="zip"
+                onChange={handleSetZip}
+                required
+                value={zip}
+              />
+            )}
+          </div>
         </div>
-        <div className="flex lg:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full">
-          <Select
-            id="country"
-            label="Country"
-            name="country"
-            onChange={(e) => handleSetCountry(e.target.value)}
-            options={[
-              { label: "Canada", value: "CA" },
-              { label: "United States", value: "US" },
-            ]}
-            value={country}
-          />
 
-          {country === Country.Canada && (
-            <TextInput
-              id="postalCode"
-              label="Postal Code"
-              name="postalCode"
-              onChange={handleSetPostalCode}
-              required
-              value={postalCode}
-            />
-          )}
+        <TextArea
+          id="description"
+          label="Description"
+          name="description"
+          onChange={setDescription}
+          value={description}
+        />
 
-          {country === Country.UnitedStates && (
-            <TextInput
-              id="zip"
-              label="Zip Code"
-              name="zip"
-              onChange={handleSetZip}
-              required
-              value={zip}
-            />
-          )}
-        </div>
-      </div>
-
-      <TextArea
-        id="description"
-        label="Description"
-        name="description"
-        onChange={setDescription}
-        value={description}
-      />
-
-      <Button
-        disabled={updateLocation.isPending}
-        form={uid}
-        label={updateLocation.isPending ? "Updating" : "Update"}
-        type="submit"
-      />
-    </form>
+        <Button
+          disabled={updateLocation.isPending}
+          form={uid}
+          label={updateLocation.isPending ? "Updating" : "Update"}
+          type="submit"
+        />
+      </form>
+    </div>
   );
 }

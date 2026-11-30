@@ -12,6 +12,11 @@ interface SidebarProps {
 }
 
 export function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
+  const handleLinkClick = () => {
+    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+    if (!isDesktop) setIsOpen(false)
+  }
+
   return (
     <AnimatePresence>
       {!isOpen ? (
@@ -45,17 +50,17 @@ export function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
           <div className="flex flex-col h-full justify-between md:p-4 p-2">
             <ul className="md:px-10 px-2">
               <li className="py-1">
-                <Link className="hover:underline" href="/">
+                <Link className="hover:underline" href="/" onClick={handleLinkClick}>
                   Dashboard
                 </Link>
               </li>
               <li className="py-1">
-                <Link className="hover:underline" href="/vendingMachine">
+                <Link className="hover:underline" href="/vendingMachine" onClick={handleLinkClick}>
                   Vending Machines
                 </Link>
               </li>
               <li className="py-1">
-                <Link className="hover:underline" href="/location">
+                <Link className="hover:underline" href="/location" onClick={handleLinkClick}>
                   Locations
                 </Link>
               </li>

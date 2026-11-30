@@ -35,7 +35,7 @@ export function Wrapper({ children }: { children: ReactNode }) {
 
   return (
     <PageWrapper>
-      <div className={`${sidebarIsOpen && "w-1/6"} min-w-fit shrink-0 bg-slate-900`}>
+      <div className={`${sidebarIsOpen && "md:w-1/6 w-dvw"} min-w-fit shrink-0 bg-slate-900`}>
         <Sidebar isOpen={sidebarIsOpen} setIsOpen={setSidebarIsOpen} />
       </div>
       <div className="flex flex-col w-full min-w-0 min-h-0 overflow-hidden bg-primary-gradient">
