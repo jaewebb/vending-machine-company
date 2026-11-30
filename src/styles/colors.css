@@ -1,0 +1,16 @@
+@theme inline {
+  --color-primary: var(--color-slate-950);
+  --color-disabled: var(--color-slate-600);
+
+  --color-button-primary: var(--color-slate-900);
+  --color-button-primary-foreground: var(--color-white);
+  --color-button-primary-hover: var(--color-slate-700);
+  --color-button-primary-disabled: var(--color-slate-600);
+
+  --color-input-primary: var(--color-slate-200);
+  --color-input-primary-foreground: var(--color-slate-950);
+}
+
+@utility bg-primary-gradient {
+  @apply bg-linear-to-b from-slate-50 to-slate-200;
+}
