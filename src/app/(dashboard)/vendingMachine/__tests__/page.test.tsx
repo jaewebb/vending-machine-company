@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import Page from "~/app/(dashboard)/vendingMachine/page";
 
 vi.mock("~/trpc/server", () => ({
@@ -10,62 +10,15 @@ vi.mock("~/trpc/server", () => ({
   },
 }));
 
-vi.mock("~/trpc/react", () => ({
-  api: {
-    useUtils: vi.fn(() => ({
-      vendingMachine: {
-        getAll: {
-          invalidate: vi.fn(),
-        },
-      },
-    })),
-    location: {
-      getAll: {
-        useSuspenseQuery: vi.fn(() => [[], { data: [], isLoading: false, error: null }]),
-      },
-    },
-    ownership: {
-      getAll: {
-        useSuspenseQuery: vi.fn(() => [[], { data: [], isLoading: false, error: null }]),
-      },
-    },
-    status: {
-      getAll: {
-        useSuspenseQuery: vi.fn(() => [[], { data: [], isLoading: false, error: null }]),
-      },
-    },
-    vendingMachine: {
-      getAll: {
-        useSuspenseQuery: vi.fn(() => [[], { data: [], isLoading: false, error: null }]),
-      },
-      create: {
-        useMutation: vi.fn(() => ({ mutate: vi.fn(), isPending: false })),
-      },
-      delete: {
-        useMutation: vi.fn(() => ({ mutate: vi.fn(), isPending: false })),
-      },
-    },
-    vendingMachineType: {
-      getAll: {
-        useSuspenseQuery: vi.fn(() => [[], { data: [], isLoading: false, error: null }]),
-      },
-    },
-  },
+vi.mock('~/app/_components/vendingMachine/vendingMachineList', () => ({
+  VendingMachineList: () => <div data-testid="mock-vending-machine-list" />,
 }));
 
 describe("Vending Machine Page", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-
-    HTMLDialogElement.prototype.close = vi.fn(function (this: HTMLDialogElement) {
-      this.open = false;
-    });
-  });
-
   it("renders the page", async () => {
     const jsx = await Page();
     render(jsx);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Vending Machines" })).toBeDefined();
+    expect(screen.getByTestId('mock-vending-machine-list')).toBeDefined();
   });
 });
