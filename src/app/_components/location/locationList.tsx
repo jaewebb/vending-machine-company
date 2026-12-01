@@ -83,11 +83,8 @@ export function LocationList() {
       cells: [
         {
           key: "name",
-          value: (
-            <Link className="hover:underline" href={`/location/${l.id}`}>
-              {l.name}
-            </Link>
-          ),
+          href: `/location/${l.id}`,
+          value: l.name,
         },
         {
           key: "address",

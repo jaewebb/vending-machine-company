@@ -119,11 +119,8 @@ export function VendingMachineList() {
       cells: [
         {
           key: "name",
-          value: (
-            <Link className="hover:underline" href={`/vendingMachine/${vm.id}`}>
-              {vm.name}
-            </Link>
-          ),
+          href: `/vendingMachine/${vm.id}`,
+          value: vm.name,
         },
         { key: "manufacturer", value: vm.manufacturer },
         { key: "model", value: vm.model },

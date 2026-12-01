@@ -15,8 +15,8 @@ const LocationSchema = z.object({
   province: z.string().optional(),
   state: z.string().optional(),
   country: z.string(),
-  postalCode: z.string(),
-  zip: z.string(),
+  postalCode: z.string().optional(),
+  zip: z.string().optional(),
   description: z.string().optional(),
 });
 
