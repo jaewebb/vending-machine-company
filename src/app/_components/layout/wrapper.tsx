@@ -39,7 +39,7 @@ export function Wrapper({ children }: { children: ReactNode }) {
         <Sidebar isOpen={sidebarIsOpen} setIsOpen={setSidebarIsOpen} />
       </div>
       <div className="flex flex-col w-full min-w-0 min-h-0 overflow-hidden bg-primary-gradient">
-        <Header />
+        <Header companyName="Vending Machine Company" />
         <MainWrapper>{children}</MainWrapper>
       </div>
     </PageWrapper>

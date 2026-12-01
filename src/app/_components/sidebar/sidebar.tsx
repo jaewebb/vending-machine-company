@@ -14,8 +14,8 @@ interface SidebarProps {
 export function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
   const handleLinkClick = () => {
     const isDesktop = window.matchMedia("(min-width: 768px)").matches;
-    if (!isDesktop) setIsOpen(false)
-  }
+    if (!isDesktop) setIsOpen(false);
+  };
 
   return (
     <AnimatePresence>

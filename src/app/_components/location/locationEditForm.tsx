@@ -153,7 +153,13 @@ export function LocationEditForm({ id }: { id: number }) {
             </div>
           </div>
           <div className="flex sm:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full 3xl:pr-0 2xl:pr-2 pr-0">
-            <TextInput id="suffix" label="Suffix" name="suffix" onChange={setSuffix} value={suffix} />
+            <TextInput
+              id="suffix"
+              label="Suffix"
+              name="suffix"
+              onChange={setSuffix}
+              value={suffix}
+            />
             <TextInput
               id="floorLevel"
               label="Floor/Level"
@@ -166,7 +172,14 @@ export function LocationEditForm({ id }: { id: number }) {
 
         <div className="flex 2xl:flex-row flex-col md:gap-4 gap-2">
           <div className="flex lg:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full">
-            <TextInput id="city" label="City" name="city" onChange={setCity} required value={city} />
+            <TextInput
+              id="city"
+              label="City"
+              name="city"
+              onChange={setCity}
+              required
+              value={city}
+            />
 
             {country === Country.Canada && (
               <Select
