@@ -1,4 +1,5 @@
-import { ChevronDown, ChevronsUpDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronsUpDown, ChevronUp, Search } from "lucide-react";
+import Link from "next/link";
 import { type ReactNode, useId, useMemo, useState } from "react";
 import { Button } from "~/app/_components/ui/button/button";
 import { TextInput } from "~/app/_components/ui/input/textInput";
@@ -20,6 +21,7 @@ interface Row {
 interface Cell {
   key: string;
   value: string | number | ReactNode;
+  href?: string;
 }
 
 interface TableProps {
@@ -50,7 +52,11 @@ export function Table({ columns, id, noDataMessage, rows, size = "md", tableOpti
       return row.cells.find((cell) => {
         return (
           searchableColumns.includes(cell.key) &&
-          cell.value?.toString().trim().toLowerCase().includes(currentSearchTerm)
+          cell.value
+            ?.toString()
+            .trim()
+            .toLowerCase()
+            .includes(currentSearchTerm.trim().toLowerCase())
         );
       });
     });
@@ -98,8 +104,10 @@ export function Table({ columns, id, noDataMessage, rows, size = "md", tableOpti
         {tableOptions}
         <div className="lg:w-1/3 w-full">
           <TextInput
+            icon={<Search aria-hidden={true} />}
             id="search"
             label="Search"
+            labelSrOnly={true}
             onChange={setCurrentSearchTerm}
             value={currentSearchTerm}
           />
@@ -152,7 +160,13 @@ export function Table({ columns, id, noDataMessage, rows, size = "md", tableOpti
                           className={`border-t border-slate-600 ${size === "md" ? "p-2" : "p-1"}`}
                           key={`cell-${r.id}-${c.key}`}
                         >
-                          {c.value}
+                          {c.href ? (
+                            <Link className="hover:underline" href={c.href}>
+                              {c.value}
+                            </Link>
+                          ) : (
+                            c.value
+                          )}
                         </td>
                       );
                     })}

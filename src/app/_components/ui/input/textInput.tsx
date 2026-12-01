@@ -1,10 +1,12 @@
-import { useId } from "react";
+import { type ReactNode, useId } from "react";
 import { tv } from "tailwind-variants";
 
 interface TextInputProps {
   disabled?: boolean;
+  icon?: ReactNode;
   id?: string;
   label: string;
+  labelSrOnly?: boolean;
   minLength?: number;
   name?: string;
   placeholder?: string;
@@ -32,8 +34,10 @@ const textInput = tv({
 
 export function TextInput({
   disabled = false,
+  icon,
   id,
   label,
+  labelSrOnly,
   minLength,
   name,
   placeholder,
@@ -48,22 +52,27 @@ export function TextInput({
   const uid = useId();
 
   return (
-    <div className="flex flex-col gap-2 w-full">
-      <label htmlFor={id ?? uid}>{label}</label>
-      <input
-        className={textInput({ size })}
-        disabled={disabled}
-        id={id ?? uid}
-        minLength={minLength}
-        name={name}
-        onBlur={onBlur ? (e) => onBlur(e.target.value) : undefined}
-        onChange={onChange ? (e) => onChange(e.target.value) : undefined}
-        onFocus={onFocus ? (e) => onFocus(e.target.value) : undefined}
-        placeholder={placeholder}
-        required={required}
-        type={type}
-        value={value}
-      />
+    <div className="flex gap-2 items-center w-full">
+      {icon}
+      <div className="flex flex-col gap-2 w-full">
+        <label className={labelSrOnly ? "sr-only" : ""} htmlFor={id ?? uid}>
+          {label}
+        </label>
+        <input
+          className={textInput({ size })}
+          disabled={disabled}
+          id={id ?? uid}
+          minLength={minLength}
+          name={name}
+          onBlur={onBlur ? (e) => onBlur(e.target.value) : undefined}
+          onChange={onChange ? (e) => onChange(e.target.value) : undefined}
+          onFocus={onFocus ? (e) => onFocus(e.target.value) : undefined}
+          placeholder={placeholder}
+          required={required}
+          type={type}
+          value={value}
+        />
+      </div>
     </div>
   );
 }
