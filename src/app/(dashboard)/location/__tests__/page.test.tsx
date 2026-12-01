@@ -9,7 +9,7 @@ vi.mock("~/trpc/server", () => ({
   },
 }));
 
-vi.mock('~/app/_components/location/locationList', () => ({
+vi.mock("~/app/_components/location/locationList", () => ({
   LocationList: () => <div data-testid="mock-location-list" />,
 }));
 
@@ -18,6 +18,6 @@ describe("Location Page", () => {
     const jsx = await Page();
     render(jsx);
 
-    expect(screen.getByTestId('mock-location-list')).toBeDefined();
+    expect(screen.getByTestId("mock-location-list")).toBeDefined();
   });
 });

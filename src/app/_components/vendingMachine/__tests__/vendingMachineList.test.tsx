@@ -14,9 +14,7 @@ vi.mock("~/trpc/react", () => ({
   api: {
     useUtils: vi.fn(() => ({
       vendingMachine: {
-        getAll: {
-          invalidate: vi.fn(),
-        },
+        invalidate: vi.fn(),
       },
     })),
     location: {

@@ -10,7 +10,7 @@ vi.mock("~/trpc/server", () => ({
   },
 }));
 
-vi.mock('~/app/_components/vendingMachine/vendingMachineList', () => ({
+vi.mock("~/app/_components/vendingMachine/vendingMachineList", () => ({
   VendingMachineList: () => <div data-testid="mock-vending-machine-list" />,
 }));
 
@@ -19,6 +19,6 @@ describe("Vending Machine Page", () => {
     const jsx = await Page();
     render(jsx);
 
-    expect(screen.getByTestId('mock-vending-machine-list')).toBeDefined();
+    expect(screen.getByTestId("mock-vending-machine-list")).toBeDefined();
   });
 });

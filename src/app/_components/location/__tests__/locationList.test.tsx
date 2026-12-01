@@ -13,9 +13,7 @@ vi.mock("~/trpc/react", () => ({
   api: {
     useUtils: vi.fn(() => ({
       location: {
-        getAll: {
-          invalidate: vi.fn(),
-        },
+        invalidate: vi.fn(),
       },
     })),
     location: {
