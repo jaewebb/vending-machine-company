@@ -40,7 +40,6 @@ export default async function Home() {
                 <LoaderCircle className="animate-spin" size="16" />
               </div>
             </li>
-            <li>Testing! My components need some unit tests</li>
             <li>Animations, for a smooth UX</li>
             <li>
               Stretch goal: keeping detailed track of when a machine is stocked, info such as

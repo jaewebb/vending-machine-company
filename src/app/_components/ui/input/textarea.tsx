@@ -1,7 +1,10 @@
+"use client";
+
 import { useId } from "react";
 import { tv } from "tailwind-variants";
 
 interface TextAreaProps {
+  defaultValue?: string;
   disabled?: boolean;
   id?: string;
   label: string;
@@ -29,6 +32,7 @@ const textArea = tv({
 });
 
 export function TextArea({
+  defaultValue,
   disabled = false,
   id,
   label,
@@ -48,6 +52,7 @@ export function TextArea({
       <label htmlFor={id ?? uid}>{label}</label>
       <textarea
         className={textArea({ size })}
+        defaultValue={defaultValue}
         disabled={disabled}
         id={id ?? uid}
         name={name}

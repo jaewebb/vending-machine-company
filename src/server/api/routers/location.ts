@@ -4,20 +4,20 @@ import { z } from "zod";
 
 import { createTRPCRouter, protectedProcedure, publicProcedure } from "~/server/api/trpc";
 
-const LocationSchema = z.object({
+export const LocationSchema = z.object({
   name: z.string().min(1),
   streetNumber: z.string().min(1),
   streetName: z.string().min(1),
-  unitSuite: z.string().optional(),
-  floorLevel: z.string().optional(),
-  suffix: z.string().optional(),
+  unitSuite: z.string().nullish(),
+  floorLevel: z.string().nullish(),
+  suffix: z.string().nullish(),
   city: z.string().min(1),
-  province: z.string().optional(),
-  state: z.string().optional(),
+  province: z.string().nullish(),
+  state: z.string().nullish(),
   country: z.string(),
-  postalCode: z.string().optional(),
-  zip: z.string().optional(),
-  description: z.string().optional(),
+  postalCode: z.string().nullish(),
+  zip: z.string().nullish(),
+  description: z.string().nullish(),
 });
 
 export const locationRouter = createTRPCRouter({

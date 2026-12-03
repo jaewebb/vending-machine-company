@@ -1,13 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { LocationEditForm } from "~/app/_components/location/locationEditForm";
-
-vi.mock("~/trpc/server", () => ({
-  HydrateClient: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  api: {
-    location: { getAll: { prefetch: vi.fn() } },
-  },
-}));
+import { LocationEdit } from "~/app/_components/location/locationEdit";
 
 vi.mock("~/trpc/react", () => ({
   api: {
@@ -27,9 +20,9 @@ vi.mock("~/trpc/react", () => ({
   },
 }));
 
-describe("Location Edit Form", () => {
-  it("renders the form", async () => {
-    render(<LocationEditForm id={1} />);
-    expect(screen.getByRole("heading", { level: 1, name: "Edit Location" })).toBeDefined();
+describe("Location Edit", () => {
+  it("renders the page", async () => {
+    render(<LocationEdit id={1} />);
+    expect(screen.getByRole("button", { name: "Update" })).toBeDefined();
   });
 });

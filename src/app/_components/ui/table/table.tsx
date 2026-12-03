@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronDown, ChevronsUpDown, ChevronUp, Search } from "lucide-react";
 import Link from "next/link";
 import { type ReactNode, useId, useMemo, useState } from "react";
@@ -22,6 +24,7 @@ interface Cell {
   key: string;
   value: string | number | ReactNode;
   href?: string;
+  className?: string;
 }
 
 interface TableProps {
@@ -121,7 +124,7 @@ export function Table({ columns, id, noDataMessage, rows, size = "md", tableOpti
                 {columns.map((c) => {
                   return (
                     <th
-                      className={`md:py-2 px-2 py-0 ${c.srOnly ? "sr-only" : ""}`}
+                      className={`md:py-2 px-2 py-0 ${c.srOnly ? "sr-only" : ""} min-w-fit whitespace-nowrap`}
                       key={c.value ?? c.label}
                       scope="col"
                     >
@@ -157,7 +160,7 @@ export function Table({ columns, id, noDataMessage, rows, size = "md", tableOpti
                     {r.cells.map((c) => {
                       return (
                         <td
-                          className={`border-t border-slate-600 ${size === "md" ? "p-2" : "p-1"}`}
+                          className={`border-t border-slate-600 ${size === "md" ? "p-2" : "p-1"} min-w-fit whitespace-nowrap`}
                           key={`cell-${r.id}-${c.key}`}
                         >
                           {c.href ? (
