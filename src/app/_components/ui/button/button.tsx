@@ -19,7 +19,7 @@ const button = tv({
       default: "bg-button-primary hover:bg-button-primary-hover text-button-primary-foreground",
       disabled: "bg-button-primary-disabled text-button-primary-foreground",
       iconOnly: "text-button-primary hover:text-button-primary-hover",
-      transparent: "py-0",
+      transparent: "hover:bg-button-transparent-hover",
     },
     size: {
       sm: "text-sm",
@@ -33,9 +33,23 @@ const button = tv({
       class: "px-4 py-2",
     },
     {
+      kind: ["default", "disabled"],
+      size: "sm",
+      class: "px-2 py-1",
+    },
+    {
       kind: ["iconOnly"],
       size: "md",
       class: "p-4",
+    },
+    {
+      kind: ["iconOnly"],
+      size: "sm",
+      class: "p-2",
+    },
+    {
+      kind: ["transparent"],
+      class: "px-2 py-1",
     },
   ],
   defaultVariants: {
