@@ -1,5 +1,6 @@
 allowBuilds:
   builds: true
+  esbuild: true
 minimumReleaseAgeExclude:
   - "@biomejs/biome@2.6.7"
   - "@biomejs/cli-android-arm64@2.6.7"

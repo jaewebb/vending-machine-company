@@ -7,6 +7,8 @@ interface NumberInputProps {
   disabled?: boolean;
   id?: string;
   label: string;
+  max?: number;
+  min?: number;
   name?: string;
   placeholder?: string;
   required?: boolean;
@@ -34,6 +36,8 @@ export function NumberInput({
   disabled = false,
   id,
   label,
+  max,
+  min,
   name,
   placeholder,
   required = false,
@@ -52,6 +56,8 @@ export function NumberInput({
         className={numberInput({ size })}
         disabled={disabled}
         id={id ?? uid}
+        max={max}
+        min={min}
         name={name}
         onBlur={onBlur ? (e) => onBlur(e.target.valueAsNumber) : undefined}
         onChange={onChange ? (e) => onChange(e.target.valueAsNumber) : undefined}
