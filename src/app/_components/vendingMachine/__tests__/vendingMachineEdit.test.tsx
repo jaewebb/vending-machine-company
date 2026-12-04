@@ -1,13 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { VendingMachineEditForm } from "~/app/_components/vendingMachine/vendingMachineEditForm";
-
-vi.mock("~/trpc/server", () => ({
-  HydrateClient: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  api: {
-    vendingMachine: { getAll: { prefetch: vi.fn() } },
-  },
-}));
+import { VendingMachineEdit } from "~/app/_components/vendingMachine/vendingMachineEdit";
 
 vi.mock("~/trpc/react", () => ({
   api: {
@@ -47,9 +40,9 @@ vi.mock("~/trpc/react", () => ({
   },
 }));
 
-describe("Vending Machine Edit Form", () => {
-  it("renders the form", async () => {
-    render(<VendingMachineEditForm id={1} />);
-    expect(screen.getByRole("heading", { level: 1, name: "Edit Vending Machine" })).toBeDefined();
+describe("Vending Machine Edit", () => {
+  it("renders", async () => {
+    render(<VendingMachineEdit id={1} />);
+    expect(screen.getByRole("button", { name: "Update" })).toBeDefined();
   });
 });

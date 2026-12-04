@@ -1,3 +1,5 @@
+"use client";
+
 import { X } from "lucide-react";
 import { type MouseEvent, type ReactNode, useEffect, useId, useRef } from "react";
 import { tv } from "tailwind-variants";

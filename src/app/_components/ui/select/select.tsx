@@ -1,3 +1,5 @@
+"use client";
+
 import { type ComponentPropsWithoutRef, useId } from "react";
 import { tv } from "tailwind-variants";
 

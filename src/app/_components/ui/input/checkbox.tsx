@@ -1,7 +1,10 @@
+"use client";
+
 import { useId } from "react";
 import { tv } from "tailwind-variants";
 
 interface CheckboxProps {
+  defaultChecked?: boolean;
   disabled?: boolean;
   id?: string;
   label: string;
@@ -23,7 +26,15 @@ const checkbox = tv({
   },
 });
 
-export function Checkbox({ disabled = false, id, label, name, value, onChange }: CheckboxProps) {
+export function Checkbox({
+  defaultChecked,
+  disabled = false,
+  id,
+  label,
+  name,
+  value,
+  onChange,
+}: CheckboxProps) {
   const uid = useId();
 
   return (
@@ -32,6 +43,7 @@ export function Checkbox({ disabled = false, id, label, name, value, onChange }:
       <input
         checked={value}
         className={checkbox({ disabled })}
+        defaultChecked={defaultChecked}
         disabled={disabled}
         id={id ?? uid}
         name={name}

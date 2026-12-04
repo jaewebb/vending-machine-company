@@ -1,3 +1,4 @@
+import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server";
 import { locationRouter } from "~/server/api/routers/location";
 import { ownershipRouter } from "~/server/api/routers/ownership";
 import { statusRouter } from "~/server/api/routers/status";
@@ -20,6 +21,8 @@ export const appRouter = createTRPCRouter({
 
 // export type definition of API
 export type AppRouter = typeof appRouter;
+export type RouterInputs = inferRouterInputs<AppRouter>;
+export type RouterOutputs = inferRouterOutputs<AppRouter>;
 
 /**
  * Create a server-side caller for the tRPC API.
