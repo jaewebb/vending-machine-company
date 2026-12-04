@@ -41,6 +41,8 @@ const NoDataMessage = ({
 export function VendingMachineList() {
   const utils = api.useUtils();
 
+  const MAX_NOTE_LENGTH = 23;
+
   const [selectedVendingMachine, setSelectedVendingMachine] = useState({} as VendingMachine);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -129,7 +131,7 @@ export function VendingMachineList() {
         { key: "acceptsCash", value: vm.acceptsCash ? "Yes" : "No" },
         // { key: "installationDate", value: vm.installationDate },
         // { key: "lastServicedAt", value: vm.lastServicedAt },
-        { key: "notes", value: vm.notes },
+        { key: "notes", value: `${vm.notes?.slice(0, MAX_NOTE_LENGTH)}...` },
         { key: "statusId", value: statuses.find((s) => s.id === vm.statusId)?.status },
         { key: "locationId", value: locations.find((l) => l.id === vm.locationId)?.name },
         { key: "typeId", value: vendingMachineTypes.find((vmt) => vmt.id === vm.typeId)?.name },

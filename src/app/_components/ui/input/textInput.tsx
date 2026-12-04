@@ -1,7 +1,10 @@
+"use client";
+
 import { type ReactNode, useId } from "react";
 import { tv } from "tailwind-variants";
 
 interface TextInputProps {
+  defaultValue?: string;
   disabled?: boolean;
   icon?: ReactNode;
   id?: string;
@@ -33,6 +36,7 @@ const textInput = tv({
 });
 
 export function TextInput({
+  defaultValue,
   disabled = false,
   icon,
   id,
@@ -60,6 +64,7 @@ export function TextInput({
         </label>
         <input
           className={textInput({ size })}
+          defaultValue={defaultValue}
           disabled={disabled}
           id={id ?? uid}
           minLength={minLength}

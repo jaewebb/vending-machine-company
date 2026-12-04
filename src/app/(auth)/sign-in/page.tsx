@@ -55,7 +55,7 @@ export default function SignInPage() {
         <Button label="Sign In" type="submit" />
       </form>
       <div>
-        Already have an account?{" "}
+        Want to create an account?{" "}
         <Link className="hover:underline" href="/sign-up">
           Sign Up
         </Link>

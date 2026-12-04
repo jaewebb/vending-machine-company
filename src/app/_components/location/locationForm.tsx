@@ -1,0 +1,241 @@
+"use client";
+
+import { type SubmitEvent, useState } from "react";
+
+import { TextArea } from "~/app/_components/ui/input/textarea";
+import { TextInput } from "~/app/_components/ui/input/textInput";
+import { Select } from "~/app/_components/ui/select/select";
+
+import type { SelectItem } from "~/app/types/selectItem";
+
+enum Country {
+  Canada = "CA",
+  UnitedStates = "US",
+}
+
+import type { RouterInputs } from "~/trpc/react";
+
+type CreateLocation = RouterInputs["location"]["create"];
+type UpdateLocation = RouterInputs["location"]["update"];
+
+interface LocationFormProps {
+  location?: UpdateLocation | null;
+  provinces: Array<SelectItem>;
+  states: Array<SelectItem>;
+  territories: Array<SelectItem>;
+  onSubmit: (location: CreateLocation | UpdateLocation) => void;
+}
+
+export function LocationForm({
+  location,
+  provinces,
+  states,
+  territories,
+  onSubmit,
+}: LocationFormProps) {
+  const [province, setProvince] = useState(location?.province ? location.province : "");
+  const [state, setState] = useState(location?.state ? location.state : "");
+  const [country, setCountry] = useState(location?.country ? location.country : "CA");
+  const [postalCode, setPostalCode] = useState(location?.postalCode ? location.postalCode : "");
+  const [zip, setZip] = useState(location?.zip ? location.zip : "");
+
+  const handleSetCountry = (value: string) => {
+    if (country === value) return;
+
+    setPostalCode("");
+    setZip("");
+    setProvince("");
+    setState("");
+    setCountry(value);
+  };
+
+  const handleSetPostalCode = (value: string) => {
+    setZip("");
+    setPostalCode(value);
+  };
+
+  const handleSetProvince = (value: string) => {
+    setState("");
+    setProvince(value);
+  };
+
+  const handleSetState = (value: string) => {
+    setProvince("");
+    setState(value);
+  };
+
+  const handleSetZip = (value: string) => {
+    setPostalCode("");
+    setZip(value);
+  };
+
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const locationData = {
+      name: formData.get("name") as string,
+      streetNumber: formData.get("streetNumber") as string,
+      streetName: formData.get("streetName") as string,
+      unitSuite: formData.get("unitSuite") as string | undefined,
+      floorLevel: formData.get("floorLevel") as string | undefined,
+      suffix: formData.get("suffix") as string | undefined,
+      city: formData.get("city") as string,
+      province: formData.get("province") as string | undefined,
+      state: formData.get("state") as string | undefined,
+      country: formData.get("country") as string,
+      postalCode: formData.get("postalCode") as string | undefined,
+      zip: formData.get("zip") as string | undefined,
+      description: formData.get("description") as string | undefined,
+    };
+
+    if (
+      locationData.name &&
+      locationData.streetNumber &&
+      locationData.streetName &&
+      locationData.city &&
+      locationData.country
+    )
+      onSubmit(locationData);
+  };
+
+  return (
+    <form
+      className="flex flex-col md:gap-4 gap-2"
+      id="location-form"
+      onSubmit={(e) => handleSubmit(e)}
+    >
+      <div className="lg:w-1/2 w-full 2xl:pr-2 pr-0">
+        <TextInput
+          defaultValue={location?.name ? location.name : ""}
+          id="name"
+          label="Location Name"
+          name="name"
+          placeholder="Give a name or label to this location"
+          required
+        />
+      </div>
+
+      <div className="flex 3xl:flex-row flex-col md:gap-4 gap-2">
+        <div className="flex lg:flex-row flex-col md:gap-4 gap-2 3xl:w-2/3 w-full">
+          <div className="flex sm:flex-row flex-col md:gap-4 gap-2 3xl:w-2/3 lg:w-1/2 w-full">
+            <TextInput
+              defaultValue={location?.unitSuite ? location.unitSuite : ""}
+              id="unitSuite"
+              label="Unit/Suite"
+              name="unitSuite"
+            />
+            <TextInput
+              defaultValue={location?.streetNumber ? location.streetNumber : ""}
+              id="streetNumber"
+              label="Street Number"
+              name="streetNumber"
+              required
+            />
+          </div>
+          <div className="3xl:w-1/3 lg:w-1/2 w-full">
+            <TextInput
+              defaultValue={location?.streetName ? location.streetName : ""}
+              id="streetName"
+              label="Street Name"
+              name="streetName"
+              required
+            />
+          </div>
+        </div>
+        <div className="flex sm:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full 3xl:pr-0 2xl:pr-2 pr-0">
+          <TextInput
+            defaultValue={location?.suffix ? location.suffix : ""}
+            id="suffix"
+            label="Suffix"
+            name="suffix"
+          />
+          <TextInput
+            defaultValue={location?.floorLevel ? location.floorLevel : ""}
+            id="floorLevel"
+            label="Floor/Level"
+            name="floorLevel"
+          />
+        </div>
+      </div>
+
+      <div className="flex 2xl:flex-row flex-col md:gap-4 gap-2">
+        <div className="flex lg:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full">
+          <TextInput
+            defaultValue={location?.city ? location.city : ""}
+            id="city"
+            label="City"
+            name="city"
+            required
+          />
+
+          {country === Country.Canada && (
+            <Select
+              id="province"
+              label="Province/Territory"
+              name="province"
+              onChange={(e) => handleSetProvince(e.target.value)}
+              options={[
+                { id: 1, label: "Provinces", options: provinces },
+                { id: 2, label: "Territories", options: territories },
+              ]}
+              value={province}
+            />
+          )}
+          {country === Country.UnitedStates && (
+            <Select
+              id="state"
+              label="State"
+              name="state"
+              onChange={(e) => handleSetState(e.target.value)}
+              options={states}
+              value={state}
+            />
+          )}
+        </div>
+        <div className="flex lg:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full">
+          <Select
+            id="country"
+            label="Country"
+            name="country"
+            onChange={(e) => handleSetCountry(e.target.value)}
+            options={[
+              { label: "Canada", value: "CA" },
+              { label: "United States", value: "US" },
+            ]}
+            value={country}
+          />
+
+          {country === Country.Canada && (
+            <TextInput
+              id="postalCode"
+              label="Postal Code"
+              name="postalCode"
+              onChange={handleSetPostalCode}
+              required
+              value={postalCode}
+            />
+          )}
+
+          {country === Country.UnitedStates && (
+            <TextInput
+              id="zip"
+              label="Zip Code"
+              name="zip"
+              onChange={handleSetZip}
+              required
+              value={zip}
+            />
+          )}
+        </div>
+      </div>
+
+      <TextArea
+        defaultValue={location?.description ? location.description : ""}
+        id="description"
+        label="Description"
+        name="description"
+      />
+    </form>
+  );
+}
