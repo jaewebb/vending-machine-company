@@ -22,8 +22,10 @@ function isOptionGroup(option: Option): option is SelectOptionGroup {
 }
 
 interface SelectProps {
+  error?: string;
   height?: "sm" | "md";
   id?: string;
+  kind?: "default" | "error"
   label: string;
   name?: string;
   options: Array<Option>;
@@ -32,24 +34,32 @@ interface SelectProps {
 }
 
 const select = tv({
-  base: "rounded-sm py-2 bg-input-primary text-input-primary-foreground",
+  base: "rounded-sm py-2   text-input-primary-foreground",
   variants: {
     height: {
       sm: "px-3 text-sm",
       md: "px-4",
     },
+    kind: {
+      default: "border border-input-primary-foreground bg-input-primary",
+      error: "border border-input-error-foreground bg-input-error",
+    }
   },
   defaultVariants: {
+    kind: "default",
     height: "md",
   },
 });
 
 export function Select({
+  error,
   height = "md",
   id,
+  kind,
   label,
   name,
   options,
+  required,
   selectOptionValue = "",
   value,
   ...rest
@@ -57,9 +67,9 @@ export function Select({
   const uid = useId();
 
   return (
-    <div className="flex flex-col gap-2 w-full">
-      <label htmlFor={id ?? uid}>{label}</label>
-      <select className={select({ height })} id={id ?? uid} name={name} value={value} {...rest}>
+    <div className="flex flex-col self-start gap-2 w-full"> 
+      <label htmlFor={id ?? uid}>{label} {required && <span>*</span>}</label>
+      <select className={select({ height, kind })} id={id ?? uid} name={name} value={value} {...rest}>
         <option disabled={true} value={selectOptionValue}>
           Select
         </option>
@@ -83,6 +93,7 @@ export function Select({
           );
         })}
       </select>
+      {error && <span className="text-input-error-foreground">{error}</span>}
     </div>
   );
 }

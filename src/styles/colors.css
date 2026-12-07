@@ -9,6 +9,8 @@
 
   --color-input-primary: var(--color-slate-200);
   --color-input-primary-foreground: var(--color-slate-950);
+  --color-input-error: var(--color-red-50);
+  --color-input-error-foreground: var(--color-red-800);
 }
 
 @utility bg-primary-gradient {

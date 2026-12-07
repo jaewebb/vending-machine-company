@@ -1,6 +1,6 @@
 "use client";
 
-import type { SubmitEvent } from "react";
+import { type SubmitEvent, useState } from "react";
 import { Checkbox } from "~/app/_components/ui/input/checkbox";
 import { TextArea } from "~/app/_components/ui/input/textarea";
 import { TextInput } from "~/app/_components/ui/input/textInput";
@@ -29,11 +29,18 @@ export function VendingMachineForm({
   types,
   onSubmit,
 }: VendingMachineFormProps) {
+  const [nameError, setNameError] = useState("");
+  const [locationError, setLocationError] = useState("");
+  const [statusError, setStatusError] = useState("");
+  const [ownershipError, setOwnershipError] = useState("");
+  const [typeError, setTypeError] = useState("");
+
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+
     const formData = new FormData(e.currentTarget);
-    const vendingMachine = {
+    const vendingMachineData = {
       name: formData.get("name") as string,
       manufacturer: formData.get("manufacturer") as string | undefined,
       model: formData.get("model") as string | undefined,
@@ -47,14 +54,30 @@ export function VendingMachineForm({
       ownershipId: Number(formData.get("ownership")),
     };
 
+    if (!vendingMachineData.name) {
+      setNameError("Name is required");
+    }
+    if (!vendingMachineData.statusId) {
+      setStatusError("Status is required");
+    }
+    if (!vendingMachineData.locationId) {
+      setLocationError("Location is required");
+    }
+    if (!vendingMachineData.typeId) {
+      setTypeError("Type is required");
+    }
+    if (!vendingMachineData.ownershipId) {
+      setOwnershipError("Ownership is required");
+    }
+
     if (
-      vendingMachine.name &&
-      vendingMachine.statusId > 0 &&
-      vendingMachine.locationId > 0 &&
-      vendingMachine.typeId > 0 &&
-      vendingMachine.ownershipId > 0
+      vendingMachineData.name &&
+      vendingMachineData.statusId > 0 &&
+      vendingMachineData.locationId > 0 &&
+      vendingMachineData.typeId > 0 &&
+      vendingMachineData.ownershipId > 0
     )
-      onSubmit(vendingMachine);
+      onSubmit(vendingMachineData);
   };
 
   return (
@@ -66,7 +89,9 @@ export function VendingMachineForm({
       <div className="lg:w-1/2 w-full lg:pr-2 pr-0">
         <TextInput
           defaultValue={vendingMachine?.name ? vendingMachine.name : ""}
+          error={nameError}
           id="name"
+          kind={nameError ? 'error' : 'default'}
           label="Vending Machine Name"
           name="name"
           placeholder="Give a name or label to this Vending Machine"
@@ -109,8 +134,10 @@ export function VendingMachineForm({
       </div>
       <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
         <Select
-          defaultValue={vendingMachine?.locationId ? vendingMachine.locationId : ""}
+          defaultValue={vendingMachine?.locationId ? vendingMachine.locationId : -1}
+          error={locationError}
           id="location"
+          kind={locationError ? 'error' : 'default'}
           label="Location"
           name="location"
           options={locations}
@@ -118,8 +145,10 @@ export function VendingMachineForm({
           selectOptionValue={-1}
         />
         <Select
-          defaultValue={vendingMachine?.statusId ? vendingMachine.statusId : ""}
+          defaultValue={vendingMachine?.statusId ? vendingMachine.statusId : -1}
+          error={statusError}
           id="status"
+          kind={statusError ? 'error' : 'default'}
           label="Status"
           name="status"
           options={statuses}
@@ -127,8 +156,10 @@ export function VendingMachineForm({
           selectOptionValue={-1}
         />
         <Select
-          defaultValue={vendingMachine?.typeId ? vendingMachine.typeId : ""}
+          defaultValue={vendingMachine?.typeId ? vendingMachine.typeId : -1}
+          error={typeError}
           id="type"
+          kind={typeError ? 'error' : 'default'}
           label="Type"
           name="type"
           options={types}
@@ -136,8 +167,10 @@ export function VendingMachineForm({
           selectOptionValue={-1}
         />
         <Select
-          defaultValue={vendingMachine?.ownershipId ? vendingMachine.ownershipId : ""}
+          defaultValue={vendingMachine?.ownershipId ? vendingMachine.ownershipId : -1}
+          error={ownershipError}
           id="ownership"
+          kind={ownershipError ? 'error' : 'default'}
           label="Ownership Type"
           name="ownership"
           options={ownerships}

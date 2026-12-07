@@ -16,12 +16,12 @@ interface ModalProps {
 }
 
 const modal = tv({
-  base: "bg-slate-50 text-primary backdrop:backdrop-blur-xs backdrop:overflow-hidden backdrop:overscroll-contain overscroll-contain shadow-md m-auto rounded-sm md:p-5 p-3",
+  base: "open:flex flex-col bg-slate-50 text-primary backdrop:backdrop-blur-xs backdrop:overflow-hidden backdrop:overscroll-contain overscroll-contain shadow-md md:m-auto m-0 rounded-sm md:p-5 p-3 max-h-dvh overflow-hidden",
   variants: {
     size: {
-      sm: "md:w-1/3 w-dvw",
-      md: "md:w-1/2 w-dvw",
-      lg: "2xl:w-3/4 w-dvw",
+      sm: "md:w-1/3 w-dvw max-w-dvw",
+      md: "md:w-1/2 w-dvw max-w-dvw",
+      lg: "2xl:w-3/4 w-dvw max-w-dvw",
     },
   },
   defaultVariants: {
@@ -59,7 +59,7 @@ export function Modal({ children, footer, id, isOpen, size = "md", title, onClos
       onClose={onClose}
       ref={dialogRef}
     >
-      <div className="flex justify-between mb-5">
+      <div className="flex justify-between pb-5">
         <h2 className="text-2xl">{title}</h2>
         <Button
           aria-label="Close modal"
@@ -70,8 +70,8 @@ export function Modal({ children, footer, id, isOpen, size = "md", title, onClos
           onClick={onClose}
         />
       </div>
-      <div className="lg:my-10 my-2">{children}</div>
-      <div className="flex justify-end mt-5">{footer}</div>
+      <div className="flex-1 lg:py-10 py-2 min-h-0 overflow-y-scroll overscroll-contain">{children}</div>
+      <div className="flex justify-end pt-5">{footer}</div>
     </dialog>
   );
 }
