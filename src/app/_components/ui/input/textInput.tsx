@@ -6,8 +6,10 @@ import { tv } from "tailwind-variants";
 interface TextInputProps {
   defaultValue?: string;
   disabled?: boolean;
+  error?: string;
   icon?: ReactNode;
   id?: string;
+  kind?: "default" | "error"
   label: string;
   labelSrOnly?: boolean;
   minLength?: number;
@@ -23,14 +25,19 @@ interface TextInputProps {
 }
 
 const textInput = tv({
-  base: "rounded-sm py-2 bg-input-primary text-input-primary-foreground",
+  base: "rounded-sm py-2 text-input-primary-foreground",
   variants: {
+    kind: {
+      default: "border border-input-primary-foreground bg-input-primary",
+      error: "border border-input-error-foreground bg-input-error",
+    },
     size: {
       sm: "px-3 text-sm",
       md: "px-4",
     },
   },
   defaultVariants: {
+    kind: "default",
     size: "md",
   },
 });
@@ -38,8 +45,10 @@ const textInput = tv({
 export function TextInput({
   defaultValue,
   disabled = false,
+  error,
   icon,
   id,
+  kind,
   label,
   labelSrOnly,
   minLength,
@@ -58,12 +67,12 @@ export function TextInput({
   return (
     <div className="flex gap-2 items-center w-full">
       {icon}
-      <div className="flex flex-col gap-2 w-full">
-        <label className={labelSrOnly ? "sr-only" : ""} htmlFor={id ?? uid}>
-          {label}
+      <div className="flex flex-col self-start gap-2 w-full">
+        <label className={labelSrOnly ? "sr-only" : error ? "text-input-error-foreground" : "text-input-primary-foreground"} htmlFor={id ?? uid}>
+          {label} {required && <span>*</span>}
         </label>
         <input
-          className={textInput({ size })}
+          className={textInput({ kind, size })}
           defaultValue={defaultValue}
           disabled={disabled}
           id={id ?? uid}
@@ -73,10 +82,10 @@ export function TextInput({
           onChange={onChange ? (e) => onChange(e.target.value) : undefined}
           onFocus={onFocus ? (e) => onFocus(e.target.value) : undefined}
           placeholder={placeholder}
-          required={required}
           type={type}
           value={value}
         />
+        {error && <span className="text-input-error-foreground">{error}</span>}
       </div>
     </div>
   );

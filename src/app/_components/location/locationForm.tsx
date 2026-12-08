@@ -39,6 +39,16 @@ export function LocationForm({
   const [postalCode, setPostalCode] = useState(location?.postalCode ? location.postalCode : "");
   const [zip, setZip] = useState(location?.zip ? location.zip : "");
 
+  const [cityError, setCityError] = useState("");
+  const [countryError, setCountryError] = useState("");
+  const [nameError, setNameError] = useState("");
+  const [postalCodeError, setPostalCodeError] = useState("");
+  const [provinceError, setProvinceError] = useState("");
+  const [stateError, setStateError] = useState("");
+  const [streetNameError, setStreetNameError] = useState("");
+  const [streetNumberError, setStreetNumberError] = useState("");
+  const [zipError, setZipError] = useState("");
+
   const handleSetCountry = (value: string) => {
     if (country === value) return;
 
@@ -89,14 +99,48 @@ export function LocationForm({
       description: formData.get("description") as string | undefined,
     };
 
+    if (!locationData.name) {
+      setNameError("Name is required");
+    }
+    if (!locationData.streetNumber) {
+      setStreetNumberError("Street number is required");
+    }
+    if (!locationData.streetName) {
+      setStreetNameError("Street name is required");
+    }
+    if (!locationData.city) {
+      setCityError("City is required");
+    }
+    if (!locationData.province) {
+      setProvinceError("Province is required");
+    }
+    if (!locationData.state) {
+      setStateError("State is required");
+    }
+    if (!locationData.postalCode) {
+      setPostalCodeError("Postal Code is required");
+    }
+    if (!locationData.zip) {
+      setZipError("Zip Code is required");
+    }
+
     if (
       locationData.name &&
       locationData.streetNumber &&
       locationData.streetName &&
       locationData.city &&
+      (locationData.province || locationData.state) &&
+      (locationData.postalCode || locationData.zip) &&
       locationData.country
-    )
+    ) {
+      setNameError("")
+      setStreetNumberError("")
+      setStreetNameError("")
+      setCityError("")
+      setCountryError("")
+
       onSubmit(locationData);
+    }
   };
 
   return (
@@ -108,7 +152,9 @@ export function LocationForm({
       <div className="lg:w-1/2 w-full 2xl:pr-2 pr-0">
         <TextInput
           defaultValue={location?.name ? location.name : ""}
+          error={nameError}
           id="name"
+          kind={nameError ? 'error' : 'default'}
           label="Location Name"
           name="name"
           placeholder="Give a name or label to this location"
@@ -127,7 +173,9 @@ export function LocationForm({
             />
             <TextInput
               defaultValue={location?.streetNumber ? location.streetNumber : ""}
+              error={streetNumberError}
               id="streetNumber"
+              kind={streetNumberError ? 'error' : 'default'}
               label="Street Number"
               name="streetNumber"
               required
@@ -136,7 +184,9 @@ export function LocationForm({
           <div className="3xl:w-1/3 lg:w-1/2 w-full">
             <TextInput
               defaultValue={location?.streetName ? location.streetName : ""}
+              error={streetNameError}
               id="streetName"
+              kind={streetNameError ? 'error' : 'default'}
               label="Street Name"
               name="streetName"
               required
@@ -163,7 +213,9 @@ export function LocationForm({
         <div className="flex lg:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full">
           <TextInput
             defaultValue={location?.city ? location.city : ""}
+            error={cityError}
             id="city"
+            kind={cityError ? 'error' : 'default'}
             label="City"
             name="city"
             required
@@ -171,7 +223,9 @@ export function LocationForm({
 
           {country === Country.Canada && (
             <Select
+              error={provinceError}
               id="province"
+              kind={provinceError ? 'error' : 'default'}
               label="Province/Territory"
               name="province"
               onChange={(e) => handleSetProvince(e.target.value)}
@@ -179,23 +233,29 @@ export function LocationForm({
                 { id: 1, label: "Provinces", options: provinces },
                 { id: 2, label: "Territories", options: territories },
               ]}
+              required
               value={province}
             />
           )}
           {country === Country.UnitedStates && (
             <Select
+              error={stateError}
               id="state"
+              kind={stateError ? 'error' : 'default'}
               label="State"
               name="state"
               onChange={(e) => handleSetState(e.target.value)}
               options={states}
+              required
               value={state}
             />
           )}
         </div>
         <div className="flex lg:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full">
           <Select
+            error={countryError}
             id="country"
+            kind={countryError ? 'error' : 'default'}
             label="Country"
             name="country"
             onChange={(e) => handleSetCountry(e.target.value)}
@@ -203,12 +263,15 @@ export function LocationForm({
               { label: "Canada", value: "CA" },
               { label: "United States", value: "US" },
             ]}
+            required
             value={country}
           />
 
           {country === Country.Canada && (
             <TextInput
+              error={postalCodeError}
               id="postalCode"
+              kind={postalCodeError ? 'error' : 'default'}
               label="Postal Code"
               name="postalCode"
               onChange={handleSetPostalCode}
@@ -219,7 +282,9 @@ export function LocationForm({
 
           {country === Country.UnitedStates && (
             <TextInput
+              error={zipError}
               id="zip"
+              kind={zipError ? 'error' : 'default'}
               label="Zip Code"
               name="zip"
               onChange={handleSetZip}
