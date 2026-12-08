@@ -6,6 +6,7 @@
   --color-button-primary-foreground: var(--color-white);
   --color-button-primary-hover: var(--color-slate-700);
   --color-button-primary-disabled: var(--color-slate-600);
+  --color-button-transparent-hover: var(--color-slate-100);
 
   --color-input-primary: var(--color-slate-200);
   --color-input-primary-foreground: var(--color-slate-950);

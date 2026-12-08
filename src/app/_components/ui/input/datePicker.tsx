@@ -10,10 +10,8 @@ interface DatePickerProps {
   max?: string;
   min?: string;
   name?: string;
-  placeholder?: string;
   required?: boolean;
   size?: "sm" | "md";
-  type?: "email" | "password" | "tel" | "text" | "url";
   value?: string;
   onBlur?: (value: string) => void;
   onChange?: (value: string) => void;
@@ -40,7 +38,6 @@ export function DatePicker({
   max,
   min,
   name,
-  placeholder,
   required = false,
   size = "md",
   value,
@@ -63,7 +60,6 @@ export function DatePicker({
         onBlur={onBlur ? (e) => onBlur(e.target.value) : undefined}
         onChange={onChange ? (e) => onChange(e.target.value) : undefined}
         onFocus={onFocus ? (e) => onFocus(e.target.value) : undefined}
-        placeholder={placeholder}
         required={required}
         type="date"
         value={value}
