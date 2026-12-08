@@ -1,41 +1,45 @@
 "use client";
 
+import type { Dialog } from "@base-ui/react/dialog";
+import { Toast as BaseToast } from "@base-ui/react/toast";
 import { LocationForm } from "~/app/_components/location/locationForm";
-import { Button } from "~/app/_components/ui/button/button";
 import { Modal } from "~/app/_components/ui/modal/modal";
-import { toast } from "~/app/_components/ui/toast/toast";
-
 import provinces from "~/app/data/provinces";
 import states from "~/app/data/states";
 import territories from "~/app/data/territories";
+import type { ModalPayload } from "~/app/types/modalPayload";
 
 import { api, type RouterInputs } from "~/trpc/react";
 
 type Location = RouterInputs["location"]["create"];
 
-interface LocationModalProps {
-  isOpen: boolean;
-  onClose: () => void;
+interface LocationModalProps<Payload = ModalPayload> {
+  confirmLabel: string;
+  handle: Dialog.Handle<Payload>;
+  onConfirm?: (payload: Payload) => void
 }
 
-export function LocationModal({ isOpen, onClose }: LocationModalProps) {
+export function LocationModal({ handle, confirmLabel, onConfirm }: LocationModalProps) {
   const utils = api.useUtils();
+  const toastManager = BaseToast.useToastManager();
 
   const createLocation = api.location.create.useMutation({
     onSuccess: async () => {
-      toast({
-        title: "Location created",
+      toastManager.add({
+        title: `Location created`,
         description: "Location created successfully",
-        toastType: "success",
+        timeout: 2000,
+        type: "success",
       });
 
       await utils.location.invalidate();
     },
     onError: (error) => {
-      toast({
-        title: "An error occurred",
+      toastManager.add({
+        title: `An error occurred`,
         description: error.message,
-        toastType: "error",
+        timeout: 2000,
+        type: "error",
       });
     },
   });
@@ -43,21 +47,16 @@ export function LocationModal({ isOpen, onClose }: LocationModalProps) {
   async function onSubmit(location: Location) {
     await createLocation.mutateAsync(location);
 
-    onClose();
+    handle.close();
   }
 
   return (
     <Modal
-      footer={
-        <Button
-          disabled={createLocation.isPending}
-          form="location-form"
-          label={createLocation.isPending ? "Adding" : "Add"}
-          type="submit"
-        />
-      }
-      isOpen={isOpen}
-      onClose={onClose}
+      confirmLabel={confirmLabel}
+      formId="location-form"
+      handle={handle}
+      isPending={createLocation.isPending}
+      onConfirm={onConfirm}
       size="lg"
       title={"Add Location"}
     >

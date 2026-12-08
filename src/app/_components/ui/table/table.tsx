@@ -100,9 +100,9 @@ export function Table({ columns, id, noDataMessage, rows, size = "md", tableOpti
   };
 
   return (
-    <div className="flex flex-col max-h-full max-w-full overflow-hidden md:gap-4 gap-2">
+    <div className="flex flex-col max-h-full max-w-full overflow-hidden lg:gap-4 gap-2">
       <div
-        className={`flex items-end ${tableOptions ? "justify-between md:gap-4 gap-2" : "justify-end"} shrink-0 overflow-auto`}
+        className={`flex items-end ${tableOptions ? "justify-between lg:gap-4 gap-2" : "justify-end"} shrink-0 overflow-auto`}
       >
         {tableOptions}
         <div className="lg:w-1/3 w-full">
@@ -124,7 +124,7 @@ export function Table({ columns, id, noDataMessage, rows, size = "md", tableOpti
                 {columns.map((c) => {
                   return (
                     <th
-                      className={`md:py-2 px-2 py-0 ${c.srOnly ? "sr-only" : ""} min-w-fit whitespace-nowrap`}
+                      className={`lg:py-2 px-2 py-0 ${c.srOnly ? "sr-only" : ""} min-w-fit whitespace-nowrap`}
                       key={c.value ?? c.label}
                       scope="col"
                     >

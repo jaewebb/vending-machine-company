@@ -1,13 +1,17 @@
 "use client";
 
+import { Button as BaseButton } from "@base-ui/react/button";
+
 import { type ComponentPropsWithoutRef, type ReactNode, useId } from "react";
 import { tv } from "tailwind-variants";
 
 interface ButtonProps {
+  disabled?: boolean;
   icon?: ReactNode;
   iconPosition?: "left" | "right";
   kind?: "default" | "iconOnly" | "transparent" | "disabled";
   label: string;
+  labelId?: string;
   size?: "sm" | "md";
   type?: "button" | "submit" | "reset";
 }
@@ -59,33 +63,38 @@ const button = tv({
 });
 
 export function Button({
+  disabled,
   icon,
   iconPosition = "right",
   id,
   kind = "default",
   label,
+  labelId,
   name,
   size = "md",
   type = "button",
   onClick,
   ...props
 }: ButtonProps & ComponentPropsWithoutRef<"button">) {
-  const uid = useId();
+  const uId = useId();
+  const lId = useId();
 
   return (
-    <button
-      aria-disabled={kind === "disabled"}
-      aria-label={kind === "iconOnly" ? label : undefined}
+    <BaseButton
+      aria-labelledby={labelId ?? lId}
       className={button({ kind, size })}
-      id={id ?? uid}
-      name={name}
-      onClick={kind === "disabled" ? () => {} : onClick}
+      disabled={disabled}
+      focusableWhenDisabled
+      id={id ?? uId}
+      onClick={onClick}
       type={type}
       {...props}
     >
       {iconPosition === "left" && icon}
-      {kind !== "iconOnly" && label}
+      <span className={kind === "iconOnly" ? "sr-only" : ""} id={labelId}>
+        {label}
+      </span>
       {iconPosition === "right" && icon}
-    </button>
+    </BaseButton>
   );
 }

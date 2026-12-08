@@ -1,17 +1,16 @@
 "use client";
 
+import { Dialog } from "@base-ui/react/dialog";
+import { Toast as BaseToast } from "@base-ui/react/toast";
 import { Pencil, Plus, Trash } from "lucide-react";
 import Link from "next/link";
-import { type ReactNode, useState } from "react";
-
+import type { ReactNode } from "react";
 import { DeleteModal } from "~/app/_components/deleteModal";
 import { Button } from "~/app/_components/ui/button/button";
 import { Table } from "~/app/_components/ui/table/table";
-import { toast } from "~/app/_components/ui/toast/toast";
 import { VendingMachineModal } from "~/app/_components/vendingMachine/vendingMachineModal";
-import { api, type RouterOutputs } from "~/trpc/react";
-
-type VendingMachine = RouterOutputs["vendingMachine"]["getAll"][number];
+import { api } from "~/trpc/react";
+import type { ModalPayload } from "~/app/types/modalPayload";
 
 const AddLocationMessage = () => {
   return (
@@ -38,14 +37,22 @@ const NoDataMessage = ({
   );
 };
 
+function DeleteModalTrigger() {
+  return (
+    <div className="text-button-primary hover:text-button-primary-hover transition p-4">
+      <Trash size="16" />
+    </div>
+  );
+}
+
+const vendingMachineDialog = Dialog.createHandle();
+const deleteDialog = Dialog.createHandle<{ id: number }>();
+
 export function VendingMachineList() {
   const utils = api.useUtils();
+  const toastManager = BaseToast.useToastManager();
 
   const MAX_NOTE_LENGTH = 23;
-
-  const [selectedVendingMachine, setSelectedVendingMachine] = useState({} as VendingMachine);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   // const [currentStateFilter] = useState(new Set([1, 2]));
 
@@ -65,34 +72,27 @@ export function VendingMachineList() {
 
   const deleteVendingMachine = api.vendingMachine.delete.useMutation({
     onSuccess: async () => {
-      toast({
-        title: "Vending Machine deleted",
+      toastManager.add({
+        title: `Vending Machine deleted`,
         description: "Vending Machine deleted successfully",
-        toastType: "success",
+        timeout: 2000,
+        type: "success",
       });
       await utils.vendingMachine.invalidate();
     },
     onError: (error) => {
-      toast({
-        title: "An error occurred",
+      toastManager.add({
+        title: `An error occurred`,
         description: error.message,
-        toastType: "error",
+        timeout: 2000,
+        type: "error",
       });
     },
   });
 
-  const handleAddOpen = () => {
-    setIsModalOpen(true);
-  };
-
-  const handleDelete = async (shouldDelete: boolean) => {
-    if (shouldDelete) await deleteVendingMachine.mutateAsync({ id: selectedVendingMachine.id });
-    setIsDeleteModalOpen(false);
-  };
-
-  const handleDeleteOpen = (vendingMachine: VendingMachine) => {
-    setSelectedVendingMachine(vendingMachine);
-    setIsDeleteModalOpen(true);
+  const handleDelete = async (id?: number) => {
+    if (id) await deleteVendingMachine.mutateAsync({ id });
+    deleteDialog.close();
   };
 
   const hasLocations = Boolean(locations?.length);
@@ -147,13 +147,9 @@ export function VendingMachineList() {
         {
           key: "delete",
           value: (
-            <Button
-              icon={<Trash size="16" />}
-              kind="iconOnly"
-              label="Delete"
-              onClick={() => handleDeleteOpen(vm)}
-              size="sm"
-            />
+            <Dialog.Trigger handle={deleteDialog} payload={{ id: vm.id }}>
+              <DeleteModalTrigger />
+            </Dialog.Trigger>
           ),
         },
       ],
@@ -162,23 +158,7 @@ export function VendingMachineList() {
 
   return (
     <>
-      <VendingMachineModal
-        isOpen={isModalOpen}
-        locations={locations}
-        onClose={() => setIsModalOpen(false)}
-        ownerships={ownerships}
-        statuses={statuses}
-        vendingMachineTypes={vendingMachineTypes}
-      />
-      <DeleteModal
-        isOpen={isDeleteModalOpen}
-        isPending={deleteVendingMachine.isPending}
-        message="Are you sure you want to delete this vending machine?"
-        onClose={() => setIsDeleteModalOpen(false)}
-        onDelete={handleDelete}
-        title="Delete Vending Machine"
-      />
-      <div className="flex flex-col w-full md:gap-4 gap-2">
+      <div className="flex flex-col w-full lg:gap-4 gap-2">
         <h1 className="text-2xl">Vending Machines</h1>
         <Table
           columns={columns}
@@ -186,26 +166,33 @@ export function VendingMachineList() {
           noDataMessage={
             <NoDataMessage hasLocations={hasLocations}>
               <div className="flex w-1/3">
-                <Button
-                  disabled={!hasLocations}
-                  icon={<Plus size="16" />}
-                  label="Add a Vending Machine"
-                  onClick={handleAddOpen}
-                />
+                <Dialog.Trigger handle={vendingMachineDialog}>
+                  Add a Vending Machine <Plus size="16" />
+                </Dialog.Trigger>
               </div>
             </NoDataMessage>
           }
           rows={rows}
           tableOptions={
-            <Button
-              disabled={!hasLocations}
-              icon={<Plus size="16" />}
-              label="Add a Vending Machine"
-              onClick={handleAddOpen}
-            />
+            <Dialog.Trigger handle={vendingMachineDialog}>Add a Vending Machine</Dialog.Trigger>
           }
         />
       </div>
+      <VendingMachineModal
+        handle={vendingMachineDialog}
+        locations={locations}
+        ownerships={ownerships}
+        statuses={statuses}
+        vendingMachineTypes={vendingMachineTypes}
+      />
+      <DeleteModal
+        confirmLabel="Delete"
+        handle={deleteDialog}
+        isPending={deleteVendingMachine.isPending}
+        message="Are you sure you want to delete this vending machine?"
+        onConfirm={(payload: ModalPayload) => handleDelete(payload?.id)}
+        title="Delete Vending Machine"
+      />
     </>
   );
 }

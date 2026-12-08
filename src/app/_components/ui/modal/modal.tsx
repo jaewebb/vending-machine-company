@@ -1,77 +1,94 @@
 "use client";
 
+import { Dialog } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
-import { type MouseEvent, type ReactNode, useEffect, useId, useRef } from "react";
-import { tv } from "tailwind-variants";
 import { Button } from "~/app/_components/ui/button/button";
+import type { ReactNode } from "react";
+import styles from "./modal.module.css";
+import type { ModalPayload } from "~/app/types/modalPayload";
 
-interface ModalProps {
+interface ModalProps<Payload = ModalPayload> {
   children: ReactNode;
-  footer: ReactNode;
+  confirmLabel?: string;
+  description?: string;
+  formId?: string;
+  handle: Dialog.Handle<Payload>;
+  isPending?: boolean;
   id?: string;
-  isOpen: boolean;
   size?: "sm" | "md" | "lg";
   title: string;
-  onClose: () => void;
+  onConfirm?: (payload: Payload) => void
 }
 
-const modal = tv({
-  base: "open:flex flex-col bg-slate-50 text-primary backdrop:backdrop-blur-xs backdrop:overflow-hidden backdrop:overscroll-contain overscroll-contain shadow-md md:m-auto m-0 rounded-sm md:p-5 p-3 max-h-dvh overflow-hidden",
-  variants: {
-    size: {
-      sm: "md:w-1/3 w-dvw max-w-dvw",
-      md: "md:w-1/2 w-dvw max-w-dvw",
-      lg: "2xl:w-3/4 w-dvw max-w-dvw",
-    },
-  },
-  defaultVariants: {
-    size: "md",
-  },
-});
-
-export function Modal({ children, footer, id, isOpen, size = "md", title, onClose }: ModalProps) {
-  const uid = useId();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (isOpen) {
-      dialog.showModal();
-    } else {
-      dialog.close();
-    }
-  }, [isOpen]);
-
-  const handleBackdropClick = (e: MouseEvent<HTMLDialogElement>) => {
-    if (e.target === dialogRef.current) {
-      onClose();
-    }
-  };
-
+export function Modal({ children, confirmLabel, description, formId, handle, isPending, onConfirm, title }: ModalProps) {
   return (
-    // biome-ignore lint/a11y/useKeyWithClickEvents: this is a dialog. it is closable with esc.
-    <dialog
-      className={modal({ size })}
-      id={id ?? uid}
-      onClick={handleBackdropClick}
-      onClose={onClose}
-      ref={dialogRef}
-    >
-      <div className="flex justify-between pb-5">
-        <h2 className="text-2xl">{title}</h2>
-        <Button
-          aria-label="Close modal"
-          className="cursor-pointer"
-          icon={<X />}
-          kind="iconOnly"
-          label="close"
-          onClick={onClose}
-        />
-      </div>
-      <div className="flex-1 lg:py-10 py-2 min-h-0 overflow-y-scroll overscroll-contain">{children}</div>
-      <div className="flex justify-end pt-5">{footer}</div>
-    </dialog>
+    <Dialog.Root handle={handle}>
+      {({ payload }) => (
+        <Dialog.Portal>
+          <Dialog.Backdrop className={styles.Backdrop} />
+          <Dialog.Viewport className={styles.Viewport}>
+            <Dialog.Popup
+              className={`${styles.Popup} lg:p-4 p-2 lg:max-w-fit w-full lg:mt-14 lg:m-auto m-0`}
+            >
+              <div>
+                <div className="flex justify-between pb-5">
+                  <Dialog.Title className="text-2xl">{title}</Dialog.Title>
+                  <Dialog.Close className="cursor-pointer">
+                    <X />
+                  </Dialog.Close>
+                </div>
+                {description && <Dialog.Description>{description}</Dialog.Description>}
+                <div className="lg:py-4 py-2">{children}</div>
+              </div>
+              <div className="flex justify-end lg:gap-4 gap-2 lg:mt-4 mt-2">
+                <Dialog.Close
+                  render={
+                    <Button
+                      label="Cancel"
+                      onClick={() => {
+                        handle.close();
+                      }}
+                    />
+                  }
+                >
+                  Cancel
+                </Dialog.Close>
+
+                {confirmLabel && onConfirm && (
+                  <Dialog.Close
+                    render={
+                      <Button
+                        disabled={isPending}
+                        label={confirmLabel}
+                        onClick={async () => {
+                          if (payload) await onConfirm(payload);
+                          handle.close();
+                        }}
+                      />
+                    }
+                  >
+                    Confirm
+                  </Dialog.Close>
+                )}
+
+                {confirmLabel && formId && (
+                   <Dialog.Close
+                    render={
+                      <Button
+                        label={confirmLabel}
+                        type="submit"
+                        form={formId}
+                      />
+                    }
+                  >
+                    Submit
+                  </Dialog.Close>
+                )}
+              </div>
+            </Dialog.Popup>
+          </Dialog.Viewport>
+        </Dialog.Portal>
+      )}
+      </Dialog.Root>
   );
 }

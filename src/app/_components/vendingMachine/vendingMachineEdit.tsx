@@ -58,7 +58,7 @@ export function VendingMachineEdit({ id }: { id: number }) {
   };
 
   return (
-    <div className="flex flex-col md:gap-4 gap-2">
+    <div className="flex flex-col lg:gap-4 gap-2">
       <VendingMachineForm
         locations={locationIdOptions}
         onSubmit={onSubmit}

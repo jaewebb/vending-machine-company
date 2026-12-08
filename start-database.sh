@@ -76,7 +76,7 @@ if [ "$DB_PASSWORD" = "password" ]; then
     sed -i '' "s#:password@#:$DB_PASSWORD@#" .env
   else
     sed -i "s#:password@#:$DB_PASSWORD@#" .env
-  fi
+  fi  
 fi
 
 $DOCKER_CMD run -d \

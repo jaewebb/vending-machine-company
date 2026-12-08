@@ -32,10 +32,10 @@ export default function SignInPage() {
   }
 
   return (
-    <div className="flex flex-col w-full min-w-0 min-h-0 md:gap-4 gap-2 mx-auto md:w-1/3 overflow-auto">
+    <div className="flex flex-col w-full min-w-0 min-h-0 lg:gap-4 gap-2 mx-auto md:w-1/3 overflow-auto">
       <h1 className="text-2xl">Sign In</h1>
       {error && <p className="text-red-500">{error}</p>}
-      <form className="flex flex-col md:gap-4 gap-2" onSubmit={handleSubmit}>
+      <form className="flex flex-col lg:gap-4 gap-2" onSubmit={handleSubmit}>
         <TextInput
           id="email"
           label="Email"

@@ -23,9 +23,10 @@ describe("Delete modal", () => {
         isOpen={true}
         isPending={false}
         message="Test Message"
-        onClose={() => {}}
         onDelete={() => {}}
+        onOpenChange={() => {}}
         title="Test Title"
+        trigger={<div>test</div>}
       />,
     );
     expect(screen.getByRole("heading", { level: 2, name: "Test Title" })).toBeDefined();

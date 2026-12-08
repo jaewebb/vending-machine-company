@@ -1,8 +1,8 @@
 "use client";
 
+import { Toast as BaseToast } from "@base-ui/react/toast";
 import { LocationForm } from "~/app/_components/location/locationForm";
 import { Button } from "~/app/_components/ui/button/button";
-import { toast } from "~/app/_components/ui/toast/toast";
 
 import provinces from "~/app/data/provinces";
 import states from "~/app/data/states";
@@ -14,23 +14,26 @@ type Location = RouterInputs["location"]["create"];
 
 export function LocationEdit({ id }: { id: number }) {
   const utils = api.useUtils();
+  const toastManager = BaseToast.useToastManager();
 
   const [location] = api.location.getById.useSuspenseQuery({ id });
 
   const updateLocation = api.location.update.useMutation({
     onSuccess: async () => {
-      toast({
-        title: "Location updated",
+      toastManager.add({
+        title: `Location updated`,
         description: "Location updated successfully",
-        toastType: "success",
+        timeout: 2000,
+        type: "success",
       });
       await utils.location.invalidate();
     },
     onError: (error) => {
-      toast({
-        title: "An error occurred",
+      toastManager.add({
+        title: `An error occurred`,
         description: error.message,
-        toastType: "error",
+        timeout: 2000,
+        type: "error",
       });
     },
   });
@@ -41,7 +44,7 @@ export function LocationEdit({ id }: { id: number }) {
   };
 
   return (
-    <div className="flex flex-col md:gap-4 gap-2">
+    <div className="flex flex-col lg:gap-4 gap-2">
       <LocationForm
         location={location}
         onSubmit={(location) => onSubmit(location)}
@@ -50,12 +53,14 @@ export function LocationEdit({ id }: { id: number }) {
         territories={territories}
       />
 
-      <Button
-        disabled={updateLocation.isPending}
-        form="location-form"
-        label={updateLocation.isPending ? "Updating" : "Update"}
-        type="submit"
-      />
+      <div className="flex justify-end">
+        <Button
+          disabled={updateLocation.isPending}
+          form="location-form"
+          label={updateLocation.isPending ? "Updating" : "Update"}
+          type="submit"
+        />
+      </div>
     </div>
   );
 }

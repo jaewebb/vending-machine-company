@@ -33,7 +33,7 @@ export default function SignUpPage() {
   }
 
   return (
-    <div className="flex flex-col md:gap-4 gap-2 mx-auto md:w-1/3 w-full">
+    <div className="flex flex-col lg:gap-4 gap-2 mx-auto md:w-1/3 w-full">
       <h1 className="text-2xl">Sign Up</h1>
       <p>
         Feel free to make up an email if you don't want to share your real one, it won't need to be
@@ -41,7 +41,7 @@ export default function SignUpPage() {
       </p>
       <p>Please do not use a password you use somewhere else, this is a portfolio project.</p>
       {error && <p className="text-red-500">{error}</p>}
-      <form className="flex flex-col md:gap-4 gap-2" onSubmit={handleSubmit}>
+      <form className="flex flex-col lg:gap-4 gap-2" onSubmit={handleSubmit}>
         <TextInput id="name" label="Full Name" name="name" placeholder="First Last" required />
         <TextInput
           id="email"

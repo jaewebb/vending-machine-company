@@ -9,7 +9,7 @@ interface TextInputProps {
   error?: string;
   icon?: ReactNode;
   id?: string;
-  kind?: "default" | "error"
+  kind?: "default" | "error";
   label: string;
   labelSrOnly?: boolean;
   minLength?: number;
@@ -68,7 +68,16 @@ export function TextInput({
     <div className="flex gap-2 items-center w-full">
       {icon}
       <div className="flex flex-col self-start gap-2 w-full">
-        <label className={labelSrOnly ? "sr-only" : error ? "text-input-error-foreground" : "text-input-primary-foreground"} htmlFor={id ?? uid}>
+        <label
+          className={
+            labelSrOnly
+              ? "sr-only"
+              : error
+                ? "text-input-error-foreground"
+                : "text-input-primary-foreground"
+          }
+          htmlFor={id ?? uid}
+        >
           {label} {required && <span>*</span>}
         </label>
         <input

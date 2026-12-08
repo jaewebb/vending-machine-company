@@ -1,46 +1,28 @@
 "use client";
 
-import { Pencil } from "lucide-react";
-import { useId } from "react";
-
-import { Button } from "~/app/_components/ui/button/button";
+import type { Dialog } from "@base-ui/react/dialog";
 import { Modal } from "~/app/_components/ui/modal/modal";
+import type { ModalPayload } from "~/app/types/modalPayload";
 
-interface DeleteModalProps {
+interface DeleteModalProps<Payload = ModalPayload> {
+  confirmLabel: string;
+  handle: Dialog.Handle<Payload>;
   id?: string;
-  isOpen: boolean;
   isPending: boolean;
   message: string;
   title: string;
-  onClose: () => void;
-  onDelete: (shouldDelete: boolean) => void;
+  onConfirm?: (payload: Payload) => void
 }
 
-export function DeleteModal({
-  id,
-  isOpen,
-  isPending,
-  message,
-  title,
-  onClose,
-  onDelete,
-}: DeleteModalProps) {
-  const uid = useId();
+export function DeleteModal({ confirmLabel, handle, isPending, message, onConfirm, title }: DeleteModalProps) {
   return (
     <Modal
-      footer={
-        <Button
-          disabled={isPending}
-          form={id ?? uid}
-          icon={<Pencil size="16" />}
-          label={isPending ? "Deleting" : "Delete"}
-          onClick={() => onDelete(true)}
-        />
-      }
-      isOpen={isOpen}
-      onClose={onClose}
+      confirmLabel={confirmLabel}
+      handle={handle}
+      isPending={isPending}
       size="sm"
       title={title}
+      onConfirm={onConfirm}
     >
       <div>{message}</div>
     </Modal>

@@ -26,7 +26,7 @@ vi.mock("~/app/_components/ui/modal/modal", () => ({
 
 describe("Location Add Modal", () => {
   it("renders the modal", async () => {
-    render(<LocationModal isOpen={true} onClose={() => {}} />);
+    render(<LocationModal isOpen={true} onOpenChange={() => {}} trigger={<div>test</div>} />);
 
     expect(screen.getByTestId("mock-location-modal")).toBeDefined();
   });

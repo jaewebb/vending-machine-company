@@ -38,7 +38,6 @@ export function VendingMachineForm({
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-
     const formData = new FormData(e.currentTarget);
     const vendingMachineData = {
       name: formData.get("name") as string,
@@ -82,7 +81,7 @@ export function VendingMachineForm({
 
   return (
     <form
-      className="flex flex-col md:gap-4 gap-2"
+      className="flex flex-col lg:gap-4 gap-2"
       id="vending-machine-form"
       onSubmit={(e) => handleSubmit(e)}
     >
@@ -91,14 +90,14 @@ export function VendingMachineForm({
           defaultValue={vendingMachine?.name ? vendingMachine.name : ""}
           error={nameError}
           id="name"
-          kind={nameError ? 'error' : 'default'}
+          kind={nameError ? "error" : "default"}
           label="Vending Machine Name"
           name="name"
           placeholder="Give a name or label to this Vending Machine"
           required
         />
       </div>
-      <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
+      <div className="flex lg:flex-row flex-col lg:gap-4 gap-2">
         <TextInput
           defaultValue={vendingMachine?.manufacturer ? vendingMachine.manufacturer : ""}
           id="manufacturer"
@@ -118,7 +117,7 @@ export function VendingMachineForm({
           name="serialNumber"
         />
       </div>
-      <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
+      <div className="flex lg:flex-row flex-col lg:gap-4 gap-2">
         <Checkbox
           defaultChecked={vendingMachine?.hasTapReader ? vendingMachine.hasTapReader : false}
           id="hasTapReader"
@@ -132,12 +131,12 @@ export function VendingMachineForm({
           name="acceptsCash"
         />
       </div>
-      <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
+      <div className="flex lg:flex-row flex-col lg:gap-4 gap-2">
         <Select
           defaultValue={vendingMachine?.locationId ? vendingMachine.locationId : -1}
           error={locationError}
           id="location"
-          kind={locationError ? 'error' : 'default'}
+          kind={locationError ? "error" : "default"}
           label="Location"
           name="location"
           options={locations}
@@ -148,7 +147,7 @@ export function VendingMachineForm({
           defaultValue={vendingMachine?.statusId ? vendingMachine.statusId : -1}
           error={statusError}
           id="status"
-          kind={statusError ? 'error' : 'default'}
+          kind={statusError ? "error" : "default"}
           label="Status"
           name="status"
           options={statuses}
@@ -159,7 +158,7 @@ export function VendingMachineForm({
           defaultValue={vendingMachine?.typeId ? vendingMachine.typeId : -1}
           error={typeError}
           id="type"
-          kind={typeError ? 'error' : 'default'}
+          kind={typeError ? "error" : "default"}
           label="Type"
           name="type"
           options={types}
@@ -170,7 +169,7 @@ export function VendingMachineForm({
           defaultValue={vendingMachine?.ownershipId ? vendingMachine.ownershipId : -1}
           error={ownershipError}
           id="ownership"
-          kind={ownershipError ? 'error' : 'default'}
+          kind={ownershipError ? "error" : "default"}
           label="Ownership Type"
           name="ownership"
           options={ownerships}
