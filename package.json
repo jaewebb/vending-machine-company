@@ -19,7 +19,9 @@
     "preview": "next build && next start",
     "start": "next start",
     "test": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
@@ -62,7 +64,18 @@
     "tailwindcss": "^4.0.15",
     "typescript": "^5.8.2",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "storybook": "^11.0.2",
+    "@storybook/nextjs-vite": "^11.0.2",
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-vitest": "^11.0.2",
+    "@storybook/addon-a11y": "^11.0.2",
+    "@storybook/addon-docs": "^11.0.2",
+    "@storybook/addon-onboarding": "^11.0.2",
+    "vite": "latest",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "playwright": "latest"
   },
   "ct3aMetadata": {
     "initVersion": "7.40.0"
