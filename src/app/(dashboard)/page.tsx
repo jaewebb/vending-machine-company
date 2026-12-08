@@ -6,7 +6,7 @@ import { HydrateClient } from "~/trpc/server";
 export default async function Home() {
   return (
     <HydrateClient>
-      <div className="flex flex-col md:gap-4 gap-2">
+      <div className="flex flex-col lg:gap-4 gap-2">
         <UserGreeting />
         <h2>This will be a dashboard</h2>
         <p>

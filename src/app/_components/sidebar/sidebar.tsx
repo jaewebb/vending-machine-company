@@ -21,7 +21,7 @@ export function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
     <AnimatePresence>
       {!isOpen ? (
         <Button
-          className="md:p-4 p-2 text-white"
+          className="lg:p-4 p-2 text-white"
           icon={<Menu aria-hidden="true" focusable="false" />}
           kind="iconOnly"
           label={isOpen ? "close the sidebar" : "open the sidebar"}
@@ -47,8 +47,8 @@ export function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
               onClick={() => setIsOpen(!isOpen)}
             />
           </div>
-          <div className="flex flex-col h-full justify-between md:p-4 p-2">
-            <ul className="md:px-10 px-2">
+          <div className="flex flex-col h-full justify-between lg:p-4 p-2">
+            <ul className="lg:px-10 px-2">
               <li className="py-1">
                 <Link className="hover:underline" href="/" onClick={handleLinkClick}>
                   Dashboard

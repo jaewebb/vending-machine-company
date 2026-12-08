@@ -1,10 +1,11 @@
 "use client";
 
+import { Form } from "@base-ui/react/form";
 import { type SubmitEvent, useState } from "react";
-
+import { Field } from "~/app/_components/ui/field/field";
+import { Input } from "~/app/_components/ui/input/input";
 import { TextArea } from "~/app/_components/ui/input/textarea";
-import { TextInput } from "~/app/_components/ui/input/textInput";
-import { Select } from "~/app/_components/ui/select/select";
+import { Select, SelectGrouped } from "~/app/_components/ui/select/select";
 
 import type { SelectItem } from "~/app/types/selectItem";
 
@@ -39,24 +40,18 @@ export function LocationForm({
   const [postalCode, setPostalCode] = useState(location?.postalCode ? location.postalCode : "");
   const [zip, setZip] = useState(location?.zip ? location.zip : "");
 
-  const [cityError, setCityError] = useState("");
-  const [countryError, setCountryError] = useState("");
-  const [nameError, setNameError] = useState("");
-  const [postalCodeError, setPostalCodeError] = useState("");
-  const [provinceError, setProvinceError] = useState("");
-  const [stateError, setStateError] = useState("");
-  const [streetNameError, setStreetNameError] = useState("");
-  const [streetNumberError, setStreetNumberError] = useState("");
-  const [zipError, setZipError] = useState("");
+  const [_loading, setLoading] = useState(false);
 
-  const handleSetCountry = (value: string) => {
+  const handleSetCountry = (value: string | null) => {
     if (country === value) return;
 
-    setPostalCode("");
-    setZip("");
-    setProvince("");
-    setState("");
-    setCountry(value);
+    if (value) {
+      setPostalCode("");
+      setZip("");
+      setProvince("");
+      setState("");
+      setCountry(value);
+    }
   };
 
   const handleSetPostalCode = (value: string) => {
@@ -64,14 +59,18 @@ export function LocationForm({
     setPostalCode(value);
   };
 
-  const handleSetProvince = (value: string) => {
-    setState("");
-    setProvince(value);
+  const handleSetProvince = (value: string | null) => {
+    if (value) {
+      setState("");
+      setProvince(value);
+    }
   };
 
-  const handleSetState = (value: string) => {
-    setProvince("");
-    setState(value);
+  const handleSetState = (value: string | null) => {
+    if (value) {
+      setProvince("");
+      setState(String(value));
+    }
   };
 
   const handleSetZip = (value: string) => {
@@ -81,6 +80,7 @@ export function LocationForm({
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setLoading(true);
 
     const formData = new FormData(e.currentTarget);
     const locationData = {
@@ -99,31 +99,6 @@ export function LocationForm({
       description: formData.get("description") as string | undefined,
     };
 
-    if (!locationData.name) {
-      setNameError("Name is required");
-    }
-    if (!locationData.streetNumber) {
-      setStreetNumberError("Street number is required");
-    }
-    if (!locationData.streetName) {
-      setStreetNameError("Street name is required");
-    }
-    if (!locationData.city) {
-      setCityError("City is required");
-    }
-    if (!locationData.province) {
-      setProvinceError("Province is required");
-    }
-    if (!locationData.state) {
-      setStateError("State is required");
-    }
-    if (!locationData.postalCode) {
-      setPostalCodeError("Postal Code is required");
-    }
-    if (!locationData.zip) {
-      setZipError("Zip Code is required");
-    }
-
     if (
       locationData.name &&
       locationData.streetNumber &&
@@ -133,174 +108,146 @@ export function LocationForm({
       (locationData.postalCode || locationData.zip) &&
       locationData.country
     ) {
-      setNameError("")
-      setStreetNumberError("")
-      setStreetNameError("")
-      setCityError("")
-      setCountryError("")
-
       onSubmit(locationData);
     }
+
+    setLoading(false);
   };
 
   return (
-    <form
-      className="flex flex-col md:gap-4 gap-2"
+    <Form
+      className="flex flex-col lg:gap-4 gap-2 w-full"
       id="location-form"
       onSubmit={(e) => handleSubmit(e)}
     >
       <div className="lg:w-1/2 w-full 2xl:pr-2 pr-0">
-        <TextInput
-          defaultValue={location?.name ? location.name : ""}
-          error={nameError}
-          id="name"
-          kind={nameError ? 'error' : 'default'}
-          label="Location Name"
-          name="name"
-          placeholder="Give a name or label to this location"
-          required
-        />
-      </div>
-
-      <div className="flex 3xl:flex-row flex-col md:gap-4 gap-2">
-        <div className="flex lg:flex-row flex-col md:gap-4 gap-2 3xl:w-2/3 w-full">
-          <div className="flex sm:flex-row flex-col md:gap-4 gap-2 3xl:w-2/3 lg:w-1/2 w-full">
-            <TextInput
-              defaultValue={location?.unitSuite ? location.unitSuite : ""}
-              id="unitSuite"
-              label="Unit/Suite"
-              name="unitSuite"
-            />
-            <TextInput
-              defaultValue={location?.streetNumber ? location.streetNumber : ""}
-              error={streetNumberError}
-              id="streetNumber"
-              kind={streetNumberError ? 'error' : 'default'}
-              label="Street Number"
-              name="streetNumber"
-              required
-            />
-          </div>
-          <div className="3xl:w-1/3 lg:w-1/2 w-full">
-            <TextInput
-              defaultValue={location?.streetName ? location.streetName : ""}
-              error={streetNameError}
-              id="streetName"
-              kind={streetNameError ? 'error' : 'default'}
-              label="Street Name"
-              name="streetName"
-              required
-            />
-          </div>
-        </div>
-        <div className="flex sm:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full 3xl:pr-0 2xl:pr-2 pr-0">
-          <TextInput
-            defaultValue={location?.suffix ? location.suffix : ""}
-            id="suffix"
-            label="Suffix"
-            name="suffix"
-          />
-          <TextInput
-            defaultValue={location?.floorLevel ? location.floorLevel : ""}
-            id="floorLevel"
-            label="Floor/Level"
-            name="floorLevel"
-          />
-        </div>
-      </div>
-
-      <div className="flex 2xl:flex-row flex-col md:gap-4 gap-2">
-        <div className="flex lg:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full">
-          <TextInput
-            defaultValue={location?.city ? location.city : ""}
-            error={cityError}
-            id="city"
-            kind={cityError ? 'error' : 'default'}
-            label="City"
-            name="city"
+        <Field error="Name is required" label="Location Name" required>
+          <Input
+            defaultValue={location?.name ? location.name : ""}
+            name="name"
+            placeholder="Give a name or label to this location"
             required
           />
+        </Field>
+      </div>
+
+      <div className="flex 3xl:flex-row flex-col lg:gap-4 gap-2">
+        <div className="flex lg:flex-row flex-col lg:gap-4 gap-2 w-full">
+          <div className="flex sm:flex-row flex-col lg:gap-4 gap-2 w-full">
+            <Field label="Unit/Suite">
+              <Input
+                defaultValue={location?.unitSuite ? location.unitSuite : ""}
+                name="unitSuite"
+              />
+            </Field>
+            <Field error="Street number is required" label="Street Number" required>
+              <Input
+                defaultValue={location?.streetNumber ? location.streetNumber : ""}
+                name="streetNumber"
+                required
+              />
+            </Field>
+          </div>
+          <div className="flex sm:flex-row flex-col lg:gap-4 gap-2 w-full">
+            <div className="w-full">
+              <Field error="Street name is required" label="Street Name" required>
+                <Input
+                  defaultValue={location?.streetName ? location.streetName : ""}
+                  name="streetName"
+                  required
+                />
+              </Field>
+            </div>
+            <div className="flex sm:flex-row flex-col lg:gap-4 gap-2 w-full">
+              <Field label="Suffix">
+                <Input defaultValue={location?.suffix ? location.suffix : ""} name="suffix" />
+              </Field>
+              <Field label="Floor/Level">
+                <Input
+                  defaultValue={location?.floorLevel ? location.floorLevel : ""}
+                  name="floorLevel"
+                />
+              </Field>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex 2xl:flex-row flex-col lg:gap-4 gap-2">
+        <div className="flex lg:flex-row flex-col lg:gap-4 gap-2 2xl:w-1/2 w-full">
+          <Field error="City is required" label="City" required>
+            <Input defaultValue={location?.city ? location.city : ""} name="city" required />
+          </Field>
 
           {country === Country.Canada && (
-            <Select
-              error={provinceError}
-              id="province"
-              kind={provinceError ? 'error' : 'default'}
+            <Field
+              error="Province/Territory is required"
               label="Province/Territory"
-              name="province"
-              onChange={(e) => handleSetProvince(e.target.value)}
+              nativeLabel={false}
+              required
+            >
+              <SelectGrouped
+                name="province"
+                onValueChange={(province) => handleSetProvince(province)}
+                options={[
+                  { label: "Provinces", items: provinces },
+                  { label: "Territories", items: territories },
+                ]}
+                required
+                value={province}
+              />
+            </Field>
+          )}
+          {country === Country.UnitedStates && (
+            <Field error="State is required" label="State" nativeLabel={false} required>
+              <Select
+                name="state"
+                onValueChange={(state) => handleSetState(state)}
+                options={states}
+                required
+                value={state}
+              />
+            </Field>
+          )}
+        </div>
+        <div className="flex lg:flex-row flex-col lg:gap-4 gap-2 2xl:w-1/2 w-full">
+          <Field error="Country is required" label="Country" nativeLabel={false} required>
+            <Select
+              name="country"
+              onValueChange={(country) => handleSetCountry(country)}
               options={[
-                { id: 1, label: "Provinces", options: provinces },
-                { id: 2, label: "Territories", options: territories },
+                { label: "Canada", value: "CA" },
+                { label: "United States", value: "US" },
               ]}
               required
-              value={province}
+              value={country}
             />
-          )}
-          {country === Country.UnitedStates && (
-            <Select
-              error={stateError}
-              id="state"
-              kind={stateError ? 'error' : 'default'}
-              label="State"
-              name="state"
-              onChange={(e) => handleSetState(e.target.value)}
-              options={states}
-              required
-              value={state}
-            />
-          )}
-        </div>
-        <div className="flex lg:flex-row flex-col md:gap-4 gap-2 2xl:w-1/2 w-full">
-          <Select
-            error={countryError}
-            id="country"
-            kind={countryError ? 'error' : 'default'}
-            label="Country"
-            name="country"
-            onChange={(e) => handleSetCountry(e.target.value)}
-            options={[
-              { label: "Canada", value: "CA" },
-              { label: "United States", value: "US" },
-            ]}
-            required
-            value={country}
-          />
+          </Field>
 
           {country === Country.Canada && (
-            <TextInput
-              error={postalCodeError}
-              id="postalCode"
-              kind={postalCodeError ? 'error' : 'default'}
-              label="Postal Code"
-              name="postalCode"
-              onChange={handleSetPostalCode}
-              required
-              value={postalCode}
-            />
+            <Field error="Postal Code is required" label="Postal Code" required>
+              <Input
+                name="postalCode"
+                onValueChange={handleSetPostalCode}
+                required
+                value={postalCode}
+              />
+            </Field>
           )}
 
           {country === Country.UnitedStates && (
-            <TextInput
-              error={zipError}
-              id="zip"
-              kind={zipError ? 'error' : 'default'}
-              label="Zip Code"
-              name="zip"
-              onChange={handleSetZip}
-              required
-              value={zip}
-            />
+            <Field error="Zip code is required" label="Zip Code" required>
+              <Input name="zip" onValueChange={handleSetZip} required value={zip} />
+            </Field>
           )}
         </div>
       </div>
 
       <TextArea
         defaultValue={location?.description ? location.description : ""}
-        id="description"
         label="Description"
         name="description"
       />
-    </form>
+    </Form>
   );
 }

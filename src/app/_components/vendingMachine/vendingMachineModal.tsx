@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "~/app/_components/ui/button/button";
+import type { Dialog } from "@base-ui/react/dialog";
+import { Toast as BaseToast } from "@base-ui/react/toast";
 import { Modal } from "~/app/_components/ui/modal/modal";
-import { toast } from "~/app/_components/ui/toast/toast";
 import { api, type RouterInputs, type RouterOutputs } from "~/trpc/react";
 import { VendingMachineForm } from "./vendingMachineForm";
 
@@ -12,24 +12,23 @@ type Status = RouterOutputs["status"]["getAll"][number];
 type VendingMachineType = RouterOutputs["vendingMachineType"]["getAll"][number];
 type VendingMachine = RouterInputs["vendingMachine"]["create"];
 
-interface VendingMachineModalProps {
-  isOpen: boolean;
+interface VendingMachineModalProps<Payload = undefined> {
+  handle: Dialog.Handle<Payload>;
   locations: Array<Location>;
   ownerships: Array<Ownership>;
   statuses: Array<Status>;
   vendingMachineTypes: Array<VendingMachineType>;
-  onClose: () => void;
 }
 
 export function VendingMachineModal({
-  isOpen,
+  handle,
   locations,
   ownerships,
   statuses,
   vendingMachineTypes,
-  onClose,
 }: VendingMachineModalProps) {
   const utils = api.useUtils();
+  const toastManager = BaseToast.useToastManager();
 
   const locationIdOptions = locations.map((l) => {
     return { label: l.name, value: l.id };
@@ -37,18 +36,20 @@ export function VendingMachineModal({
 
   const createVendingMachine = api.vendingMachine.create.useMutation({
     onSuccess: async () => {
-      toast({
+      toastManager.add({
         title: "Vending Machine created",
         description: "Vending Machine created successfully",
-        toastType: "success",
+        timeout: 2000,
+        type: "success",
       });
       await utils.vendingMachine.invalidate();
     },
     onError: (error) => {
-      toast({
+      toastManager.add({
         title: "An error occurred",
         description: error.message,
-        toastType: "error",
+        timeout: 5000,
+        type: "error",
       });
     },
   });
@@ -56,7 +57,7 @@ export function VendingMachineModal({
   const onSubmit = async (vendingMachine: VendingMachine) => {
     await createVendingMachine.mutateAsync(vendingMachine);
 
-    onClose();
+    handle.close();
   };
 
   const ownershipOptions = ownerships.map((o) => {
@@ -73,16 +74,10 @@ export function VendingMachineModal({
 
   return (
     <Modal
-      footer={
-        <Button
-          disabled={createVendingMachine.isPending}
-          form="vending-machine-form"
-          label={createVendingMachine.isPending ? "Adding" : "Add"}
-          type="submit"
-        />
-      }
-      isOpen={isOpen}
-      onClose={onClose}
+      confirmLabel="Save"
+      formId="vending-machine-form"
+      handle={handle}
+      isPending={createVendingMachine.isPending}
       size="lg"
       title="Add Vending Machine"
     >

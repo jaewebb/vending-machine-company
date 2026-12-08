@@ -1,9 +1,11 @@
 "use client";
 
+import { Form } from "@base-ui/react/form";
 import { type SubmitEvent, useState } from "react";
-import { Checkbox } from "~/app/_components/ui/input/checkbox";
+import { Checkbox } from "~/app/_components/ui/checkbox/checkbox";
+import { Field } from "~/app/_components/ui/field/field";
+import { Input } from "~/app/_components/ui/input/input";
 import { TextArea } from "~/app/_components/ui/input/textarea";
-import { TextInput } from "~/app/_components/ui/input/textInput";
 import { Select } from "~/app/_components/ui/select/select";
 import type { SelectItem } from "~/app/types/selectItem";
 
@@ -29,15 +31,11 @@ export function VendingMachineForm({
   types,
   onSubmit,
 }: VendingMachineFormProps) {
-  const [nameError, setNameError] = useState("");
-  const [locationError, setLocationError] = useState("");
-  const [statusError, setStatusError] = useState("");
-  const [ownershipError, setOwnershipError] = useState("");
-  const [typeError, setTypeError] = useState("");
+  const [hasTapReader] = useState(() => Boolean(vendingMachine?.hasTapReader));
+  const [acceptsCash] = useState(() => Boolean(vendingMachine?.acceptsCash));
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-
 
     const formData = new FormData(e.currentTarget);
     const vendingMachineData = {
@@ -54,22 +52,6 @@ export function VendingMachineForm({
       ownershipId: Number(formData.get("ownership")),
     };
 
-    if (!vendingMachineData.name) {
-      setNameError("Name is required");
-    }
-    if (!vendingMachineData.statusId) {
-      setStatusError("Status is required");
-    }
-    if (!vendingMachineData.locationId) {
-      setLocationError("Location is required");
-    }
-    if (!vendingMachineData.typeId) {
-      setTypeError("Type is required");
-    }
-    if (!vendingMachineData.ownershipId) {
-      setOwnershipError("Ownership is required");
-    }
-
     if (
       vendingMachineData.name &&
       vendingMachineData.statusId > 0 &&
@@ -81,110 +63,94 @@ export function VendingMachineForm({
   };
 
   return (
-    <form
-      className="flex flex-col md:gap-4 gap-2"
+    <Form
+      className="flex flex-col lg:gap-4 gap-2 w-full"
       id="vending-machine-form"
       onSubmit={(e) => handleSubmit(e)}
     >
       <div className="lg:w-1/2 w-full lg:pr-2 pr-0">
-        <TextInput
-          defaultValue={vendingMachine?.name ? vendingMachine.name : ""}
-          error={nameError}
-          id="name"
-          kind={nameError ? 'error' : 'default'}
-          label="Vending Machine Name"
-          name="name"
-          placeholder="Give a name or label to this Vending Machine"
-          required
-        />
+        <Field error="Name is required" label="Vending Machine Name" required>
+          <Input
+            defaultValue={vendingMachine?.name ? vendingMachine.name : ""}
+            name="name"
+            placeholder="Give a name or label to this Vending Machine"
+            required
+          />
+        </Field>
       </div>
-      <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
-        <TextInput
-          defaultValue={vendingMachine?.manufacturer ? vendingMachine.manufacturer : ""}
-          id="manufacturer"
-          label="Manufacturer"
-          name="manufacturer"
-        />
-        <TextInput
-          defaultValue={vendingMachine?.model ? vendingMachine.model : ""}
-          id="model"
-          label="Model"
-          name="model"
-        />
-        <TextInput
-          defaultValue={vendingMachine?.serialNumber ? vendingMachine.serialNumber : ""}
-          id="serialNumber"
-          label="Serial Number"
-          name="serialNumber"
-        />
+      <div className="flex lg:flex-row flex-col lg:gap-4 gap-2">
+        <div className="flex lg:flex-row flex-col lg:gap-4 gap-2 w-full">
+          <Field label="Manufacturer">
+            <Input
+              defaultValue={vendingMachine?.manufacturer ? vendingMachine.manufacturer : ""}
+              name="manufacturer"
+            />
+          </Field>
+          <Field label="Model">
+            <Input defaultValue={vendingMachine?.model ? vendingMachine.model : ""} name="model" />
+          </Field>
+        </div>
+        <div className="w-full">
+          <Field label="Serial Number">
+            <Input
+              defaultValue={vendingMachine?.serialNumber ? vendingMachine.serialNumber : ""}
+              name="serialNumber"
+            />
+          </Field>
+        </div>
       </div>
-      <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
-        <Checkbox
-          defaultChecked={vendingMachine?.hasTapReader ? vendingMachine.hasTapReader : false}
-          id="hasTapReader"
-          label="Has Tap Reader"
-          name="hasTapReader"
-        />
-        <Checkbox
-          defaultChecked={vendingMachine?.acceptsCash ? vendingMachine.acceptsCash : false}
-          id="acceptsCash"
-          label="Accepts Cash"
-          name="acceptsCash"
-        />
+      <div className="flex lg:flex-row flex-col lg:gap-4 gap-2">
+        <Field displayRow label="Has Tap Reader">
+          <Checkbox defaultChecked={hasTapReader} name="hasTapReader" />
+        </Field>
+        <Field displayRow label="Accepts Cash">
+          <Checkbox defaultChecked={acceptsCash} name="acceptsCash" />
+        </Field>
       </div>
-      <div className="flex lg:flex-row flex-col md:gap-4 gap-2">
-        <Select
-          defaultValue={vendingMachine?.locationId ? vendingMachine.locationId : -1}
-          error={locationError}
-          id="location"
-          kind={locationError ? 'error' : 'default'}
-          label="Location"
-          name="location"
-          options={locations}
-          required
-          selectOptionValue={-1}
-        />
-        <Select
-          defaultValue={vendingMachine?.statusId ? vendingMachine.statusId : -1}
-          error={statusError}
-          id="status"
-          kind={statusError ? 'error' : 'default'}
-          label="Status"
-          name="status"
-          options={statuses}
-          required
-          selectOptionValue={-1}
-        />
-        <Select
-          defaultValue={vendingMachine?.typeId ? vendingMachine.typeId : -1}
-          error={typeError}
-          id="type"
-          kind={typeError ? 'error' : 'default'}
-          label="Type"
-          name="type"
-          options={types}
-          required
-          selectOptionValue={-1}
-        />
-        <Select
-          defaultValue={vendingMachine?.ownershipId ? vendingMachine.ownershipId : -1}
-          error={ownershipError}
-          id="ownership"
-          kind={ownershipError ? 'error' : 'default'}
-          label="Ownership Type"
-          name="ownership"
-          options={ownerships}
-          required
-          selectOptionValue={-1}
-        />
+      <div className="flex xl:flex-row flex-col lg:gap-4 gap-2">
+        <div className="flex lg:flex-row flex-col lg:gap-4 gap-2 w-full">
+          <Field error="Location is required" label="Location" required>
+            <Select
+              defaultValue={vendingMachine?.locationId ? vendingMachine.locationId : null}
+              name="location"
+              options={locations}
+              required
+            />
+          </Field>
+          <Field error="Status is required" label="Status" required>
+            <Select
+              defaultValue={vendingMachine?.statusId ? vendingMachine.statusId : null}
+              name="status"
+              options={statuses}
+              required
+            />
+          </Field>
+        </div>
+        <div className="flex lg:flex-row flex-col lg:gap-4 gap-2 w-full">
+          <Field error="Type is required" label="Type" required>
+            <Select
+              defaultValue={vendingMachine?.typeId ? vendingMachine.typeId : null}
+              name="type"
+              options={types}
+              required
+            />
+          </Field>
+          <Field error="Ownership is required" label="Ownership Type" required>
+            <Select
+              defaultValue={vendingMachine?.ownershipId ? vendingMachine.ownershipId : null}
+              name="ownership"
+              options={ownerships}
+              required
+            />
+          </Field>
+        </div>
       </div>
 
       <TextArea
         defaultValue={vendingMachine?.notes ? vendingMachine.notes : ""}
-        id="notes"
         label="Notes"
         name="notes"
       />
-    </form>
+    </Form>
   );
 }

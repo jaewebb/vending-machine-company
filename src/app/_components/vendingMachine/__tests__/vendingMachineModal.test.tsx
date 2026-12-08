@@ -1,3 +1,4 @@
+import { Dialog } from "@base-ui/react/dialog";
 import { render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -24,13 +25,29 @@ vi.mock("~/app/_components/ui/modal/modal", () => ({
   ),
 }));
 
+vi.mock("@base-ui/react/toast", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@base-ui/react/toast")>();
+  return {
+    ...actual,
+    Toast: {
+      ...actual.Toast,
+      useToastManager: () => ({
+        toasts: [],
+        add: vi.fn(),
+        close: vi.fn(),
+        update: vi.fn(),
+        promise: vi.fn(),
+      }),
+    },
+  };
+});
+
 describe("Vending Machine Add Modal", () => {
   it("renders the modal", async () => {
     render(
       <VendingMachineModal
-        isOpen={true}
+        handle={Dialog.createHandle()}
         locations={[]}
-        onClose={() => {}}
         ownerships={[]}
         statuses={[]}
         vendingMachineTypes={[]}
@@ -38,6 +55,5 @@ describe("Vending Machine Add Modal", () => {
     );
 
     expect(screen.getByTestId("mock-vending-machine-modal")).toBeDefined();
-    
   });
 });

@@ -2,11 +2,13 @@
 
 import "~/styles/globals.css";
 
+import { Form } from "@base-ui/react/form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type SubmitEvent, useState } from "react";
 import { Button } from "~/app/_components/ui/button/button";
-import { TextInput } from "~/app/_components/ui/input/textInput";
+import { Field } from "~/app/_components/ui/field/field";
+import { Input } from "~/app/_components/ui/input/input";
 import { signIn } from "~/app/auth-client";
 
 export default function SignInPage() {
@@ -32,28 +34,18 @@ export default function SignInPage() {
   }
 
   return (
-    <div className="flex flex-col w-full min-w-0 min-h-0 md:gap-4 gap-2 mx-auto md:w-1/3 overflow-auto">
-      <h1 className="text-2xl">Sign In</h1>
+    <div className="flex flex-col w-full min-w-0 min-h-0 lg:gap-4 gap-2 mx-auto xl:w-1/2 lg:w-2/3 overflow-auto">
+      <h1 className="lg:text-2xl text-xl">Sign In</h1>
       {error && <p className="text-red-500">{error}</p>}
-      <form className="flex flex-col md:gap-4 gap-2" onSubmit={handleSubmit}>
-        <TextInput
-          id="email"
-          label="Email"
-          name="email"
-          placeholder="Email"
-          required
-          type="email"
-        />
-        <TextInput
-          id="password"
-          label="Password"
-          name="password"
-          placeholder="Password"
-          required
-          type="password"
-        />
-        <Button label="Sign In" type="submit" />
-      </form>
+      <Form className="flex flex-col lg:gap-4 gap-2" id="sign-in-form" onSubmit={handleSubmit}>
+        <Field error="Email is required" label="Email" required>
+          <Input name="email" placeholder="Email" required type="email" />
+        </Field>
+        <Field error="Password is required" label="Password" required>
+          <Input name="password" placeholder="Password" required type="password" />
+        </Field>
+        <Button form="sign-in-form" label="Sign In" type="submit" />
+      </Form>
       <div>
         Want to create an account?{" "}
         <Link className="hover:underline" href="/sign-up">

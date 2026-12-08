@@ -1,7 +1,7 @@
 import { Save } from "lucide-react";
 
-import { fn } from "storybook/test";
 import preview from "~/../.storybook/preview";
+import { ICONS } from "~/app/constants/icons";
 import { Button } from "./button";
 
 const meta = preview.meta({
@@ -14,33 +14,9 @@ const meta = preview.meta({
   argTypes: {
     icon: {
       control: { type: "select" },
-      options: ["None", "Save"],
+      options: Object.keys(ICONS),
+      mapping: ICONS,
     },
-    iconPosition: { control: "select", options: ["left", "right"] },
-    id: { control: "text" },
-    kind: { control: "select", options: ["default", "disabled", "iconOnly", "transparent"] },
-    label: { control: "text" },
-    name: { control: "text" },
-    size: { control: "select", options: ["sm", "md"] },
-    type: { control: "select", options: ["button", "submit", "reset"] },
-  },
-  args: {
-    icon: "None",
-    iconPosition: "right",
-    id: "testButton",
-    kind: "default",
-    name: "testButton",
-    size: "md",
-    type: "button",
-    onClick: fn(),
-  },
-  render: (args) => {
-    return (
-      <Button
-        {...args}
-        icon={args.icon !== "None" ? <Save size={args.size === "md" ? 16 : 14} /> : undefined}
-      />
-    );
   },
 });
 
@@ -53,7 +29,7 @@ export const Default = meta.story({
 export const Disabled = meta.story({
   args: {
     label: "Disabled",
-    kind: "disabled",
+    disabled: true,
   },
 });
 
@@ -64,17 +40,49 @@ export const Transparent = meta.story({
   },
 });
 
+export const TransparentDisabled = meta.story({
+  args: {
+    label: "Transparent",
+    kind: "transparent",
+    disabled: true,
+  },
+});
+
+export const Outline = meta.story({
+  args: {
+    label: "Outline",
+    kind: "outline",
+  },
+});
+
+export const OutlineDisabled = meta.story({
+  args: {
+    label: "Outline",
+    kind: "outline",
+    disabled: true,
+  },
+});
+
 export const Icon = meta.story({
   args: {
     label: "Icon",
     kind: "iconOnly",
-    icon: "Save",
+    icon: <Save size={16} />,
+  },
+});
+
+export const IconDisabled = meta.story({
+  args: {
+    label: "Icon",
+    kind: "iconOnly",
+    icon: <Save size={16} />,
+    disabled: true,
   },
 });
 
 export const Small = meta.story({
   args: {
-    size: "sm",
+    height: "sm",
     label: "Small",
   },
 });
@@ -82,14 +90,14 @@ export const Small = meta.story({
 export const IconRight = meta.story({
   args: {
     label: "Icon on Right",
-    icon: "Save",
+    icon: <Save size={16} />,
   },
 });
 
 export const IconLeft = meta.story({
   args: {
     label: "Icon on Left",
-    icon: "Save",
+    icon: <Save size={16} />,
     iconPosition: "left",
   },
 });

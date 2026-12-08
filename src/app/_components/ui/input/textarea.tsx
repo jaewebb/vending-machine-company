@@ -1,68 +1,52 @@
 "use client";
 
-import { useId } from "react";
+import { Field } from "@base-ui/react/field";
+import type { ReactNode } from "react";
 import { tv } from "tailwind-variants";
 
 interface TextAreaProps {
-  defaultValue?: string;
-  disabled?: boolean;
-  id?: string;
+  description?: string;
+  error?: string;
+  height?: "sm" | "md";
+  icon?: ReactNode;
   label: string;
-  name?: string;
-  placeholder?: string;
-  required?: boolean;
-  size?: "sm" | "md";
-  value?: string;
-  onBlur?: (value: string) => void;
-  onChange?: (value: string) => void;
-  onFocus?: (value: string) => void;
 }
 
 const textArea = tv({
-  base: "rounded-sm bg-input-primary text-input-primary-foreground",
+  base: `
+    rounded-sm
+  text-input-foreground bg-input border border-input-foreground
+  data-invalid:text-input-error-foreground data-invalid:bg-input-error data-invalid:border-input-error-foreground
+  data-disabled:text-input-disabled-foreground data-disabled:bg-input-disabled data-disabled:border-input-disabled-foreground data-disabled:cursor-not-allowed
+  `,
   variants: {
-    size: {
+    height: {
       sm: "h-16 px-3 text-sm",
       md: "h-20 px-4",
     },
   },
   defaultVariants: {
-    size: "md",
+    height: "md",
   },
 });
 
 export function TextArea({
-  defaultValue,
-  disabled = false,
-  id,
+  description,
+  error,
+  height,
+  icon,
   label,
-  name,
-  placeholder,
-  required = false,
-  size = "md",
-  value,
-  onBlur,
-  onChange,
-  onFocus,
-}: TextAreaProps) {
-  const uid = useId();
-
+  ...props
+}: TextAreaProps & Field.Control.Props) {
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id ?? uid}>{label}</label>
-      <textarea
-        className={textArea({ size })}
-        defaultValue={defaultValue}
-        disabled={disabled}
-        id={id ?? uid}
-        name={name}
-        onBlur={onBlur ? (e) => onBlur(e.target.value) : undefined}
-        onChange={onChange ? (e) => onChange(e.target.value) : undefined}
-        onFocus={onFocus ? (e) => onFocus(e.target.value) : undefined}
-        placeholder={placeholder}
-        required={required}
-        value={value}
-      />
-    </div>
+    <Field.Root className="flex flex-col gap-2">
+      <Field.Label className="flex items-center gap-2">
+        {icon}
+        {label}
+      </Field.Label>
+      <Field.Control className={textArea({ height })} render={<textarea rows={4} />} {...props} />
+      {description && <Field.Description>{description}</Field.Description>}
+      {error && <Field.Error />}
+    </Field.Root>
   );
 }

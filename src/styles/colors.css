@@ -1,19 +1,24 @@
 @theme inline {
-  --color-primary: var(--color-slate-950);
+  --color-primary: var(--color-slate-900);
   --color-disabled: var(--color-slate-600);
 
-  --color-button-primary: var(--color-slate-900);
-  --color-button-primary-foreground: var(--color-white);
-  --color-button-primary-hover: var(--color-slate-700);
-  --color-button-primary-disabled: var(--color-slate-600);
+  --color-button: var(--color-slate-900);
+  --color-button-foreground: var(--color-white);
+  --color-button-hover: var(--color-slate-700);
+  --color-button-disabled: var(--color-slate-600);
+  --color-button-disabled-foreground: var(--color-white);
   --color-button-transparent-hover: var(--color-slate-100);
 
-  --color-input-primary: var(--color-slate-200);
-  --color-input-primary-foreground: var(--color-slate-950);
+  --color-input: var(--color-slate-50);
+  --color-input-disabled: var(--color-slate-200);
+  --color-input-disabled-foreground: var(--color-slate-700);
+  --color-input-foreground: var(--color-slate-900);
   --color-input-error: var(--color-red-50);
   --color-input-error-foreground: var(--color-red-800);
+
+  --color-select-disabled-foreground: var(--color-white);
 }
 
-@utility bg-primary-gradient {
+@utility bg-gradient {
   @apply bg-linear-to-b from-slate-50 to-slate-200;
 }

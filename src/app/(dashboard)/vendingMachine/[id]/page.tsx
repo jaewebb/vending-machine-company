@@ -9,9 +9,9 @@ export default async function VendingMachineDetails({
   const { id } = await params;
 
   return (
-    <div className="flex flex-col md:gap-4 gap-2">
+    <div className="flex flex-col lg:gap-4 gap-2 w-full">
       <div className="flex justify-between">
-        <h1 className="text-2xl">Edit Vending Machine</h1>
+        <h1 className="lg:text-2xl text-xl">Edit Vending Machine</h1>
         <Link href="/vendingMachine">Return to vending machines</Link>
       </div>
       <VendingMachineEdit id={id} />

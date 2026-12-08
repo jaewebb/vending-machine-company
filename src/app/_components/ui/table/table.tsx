@@ -4,7 +4,7 @@ import { ChevronDown, ChevronsUpDown, ChevronUp, Search } from "lucide-react";
 import Link from "next/link";
 import { type ReactNode, useId, useMemo, useState } from "react";
 import { Button } from "~/app/_components/ui/button/button";
-import { TextInput } from "~/app/_components/ui/input/textInput";
+import { Input } from "~/app/_components/ui/input/input";
 
 interface Column {
   isSearchable?: boolean;
@@ -100,18 +100,17 @@ export function Table({ columns, id, noDataMessage, rows, size = "md", tableOpti
   };
 
   return (
-    <div className="flex flex-col max-h-full max-w-full overflow-hidden md:gap-4 gap-2">
+    <div className="flex flex-col max-h-full max-w-full overflow-hidden lg:gap-4 gap-2">
       <div
-        className={`flex items-end ${tableOptions ? "justify-between md:gap-4 gap-2" : "justify-end"} shrink-0 overflow-auto`}
+        className={`flex items-end ${tableOptions ? "justify-between lg:gap-4 gap-2" : "justify-end"} overflow-auto`}
       >
         {tableOptions}
         <div className="lg:w-1/3 w-full">
-          <TextInput
+          <Input
             icon={<Search aria-hidden={true} />}
-            id="search"
             label="Search"
             labelSrOnly={true}
-            onChange={setCurrentSearchTerm}
+            onValueChange={setCurrentSearchTerm}
             value={currentSearchTerm}
           />
         </div>
@@ -124,28 +123,30 @@ export function Table({ columns, id, noDataMessage, rows, size = "md", tableOpti
                 {columns.map((c) => {
                   return (
                     <th
-                      className={`md:py-2 px-2 py-0 ${c.srOnly ? "sr-only" : ""} min-w-fit whitespace-nowrap`}
+                      className={`lg:py-2 px-2 py-0 ${c.srOnly ? "sr-only" : ""} min-w-fit whitespace-nowrap`}
                       key={c.value ?? c.label}
                       scope="col"
                     >
                       <div className="flex items-center">
                         {c.isSortable ? (
                           <Button
+                            icon={
+                              c.value === currentSortField ? (
+                                currentSortDirection === "asc" ? (
+                                  <ChevronUp size="16" />
+                                ) : (
+                                  <ChevronDown size="16" />
+                                )
+                              ) : (
+                                c.isSortable && <ChevronsUpDown size="16" />
+                              )
+                            }
                             kind="transparent"
                             label={c.label}
                             onClick={() => handleColumnClicked?.(c.value || "")}
                           />
                         ) : (
-                          <span>{c.label}</span>
-                        )}
-                        {c.value === currentSortField ? (
-                          currentSortDirection === "asc" ? (
-                            <ChevronUp size="16" />
-                          ) : (
-                            <ChevronDown size="16" />
-                          )
-                        ) : (
-                          c.isSortable && <ChevronsUpDown size="16" />
+                          <span className="px-2">{c.label}</span>
                         )}
                       </div>
                     </th>
@@ -156,11 +157,11 @@ export function Table({ columns, id, noDataMessage, rows, size = "md", tableOpti
             <tbody>
               {rowsMemo.map((r) => {
                 return (
-                  <tr className="" key={`row-${r.id}`}>
+                  <tr key={`row-${r.id}`}>
                     {r.cells.map((c) => {
                       return (
                         <td
-                          className={`border-t border-slate-600 ${size === "md" ? "p-2" : "p-1"} min-w-fit whitespace-nowrap`}
+                          className={`border-t border-slate-600 ${size === "md" ? "px-4" : "px-2"} lg:py-2 py-0 min-w-fit whitespace-nowrap`}
                           key={`cell-${r.id}-${c.key}`}
                         >
                           {c.href ? (

@@ -5,7 +5,7 @@ pnpm i
 pnpm dev
 ```
 You'll need a postgres db, point to it with DATABASE_URL and DATABASE_URL_UNPOOLED in your .env file
-Imm not pooling connections at the moment since it's a small portfolio project and I need to prioritize tasks
+I'm not pooling connections at the moment since it's a small portfolio project and I need to prioritize tasks
 
 you'll need BETTER_AUTH_SECRET in your .env file
 generate one with
@@ -19,11 +19,27 @@ the current better auth adapter doesn't not support prisma 8 yet, so I had to us
 npx auth@latest migrate
 ```
 
-if you make a change to contract.prisma and want to update the db
+if you make a change to contract.prisma and want to update your db
 
 ```
 pnpm db:emit
 pnpm db:update
+```
+view storybook
+
+```
+pnpm storybook
+```
+
+lint with biome
+
+```
+pnpm check:write
+```
+test with vitest
+
+```
+pnpm test
 ```
 
 For the future, the plan is for the dashboard to show data such as:
