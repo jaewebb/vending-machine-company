@@ -1,7 +1,7 @@
 "use client";
 
+import { Toast as BaseToast } from "@base-ui/react/toast";
 import { Button } from "~/app/_components/ui/button/button";
-import { toast } from "~/app/_components/ui/toast/toast";
 import { VendingMachineForm } from "~/app/_components/vendingMachine/vendingMachineForm";
 
 import { api, type RouterInputs } from "~/trpc/react";
@@ -10,6 +10,7 @@ type VendingMachine = RouterInputs["vendingMachine"]["create"];
 
 export function VendingMachineEdit({ id }: { id: number }) {
   const utils = api.useUtils();
+  const toastManager = BaseToast.useToastManager();
 
   const [vendingMachine] = api.vendingMachine.getById.useSuspenseQuery({ id });
 
@@ -36,18 +37,20 @@ export function VendingMachineEdit({ id }: { id: number }) {
 
   const updateVendingMachine = api.vendingMachine.update.useMutation({
     onSuccess: async () => {
-      toast({
+      toastManager.add({
         title: "Vending Machine updated",
         description: "Vending Machine updated successfully",
-        toastType: "success",
+        timeout: 2000,
+        type: "success",
       });
       await utils.vendingMachine.invalidate();
     },
     onError: (error) => {
-      toast({
+      toastManager.add({
         title: "An error occurred",
         description: error.message,
-        toastType: "error",
+        timeout: 5000,
+        type: "error",
       });
     },
   });
@@ -58,7 +61,7 @@ export function VendingMachineEdit({ id }: { id: number }) {
   };
 
   return (
-    <div className="flex flex-col md:gap-4 gap-2">
+    <div className="flex flex-col lg:gap-4 gap-2">
       <VendingMachineForm
         locations={locationIdOptions}
         onSubmit={onSubmit}

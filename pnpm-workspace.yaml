@@ -13,6 +13,18 @@ minimumReleaseAgeExclude:
   - "@biomejs/cli-linux-x64@2.6.7"
   - "@biomejs/cli-win32-arm64@2.6.7"
   - "@biomejs/cli-win32-x64@2.6.7"
+  - "@storybook/addon-a11y@11.0.6"
+  - "@storybook/addon-docs@11.0.6"
+  - "@storybook/addon-onboarding@11.0.6"
+  - "@storybook/addon-vitest@11.0.6"
+  - "@storybook/builder-vite@11.0.6"
+  - "@storybook/nextjs-vite@11.0.6"
+  - "@storybook/react-vite@11.0.6"
+  - "@storybook/react@11.0.6"
+  - "@trpc/react-query@11.36.15"
+  - lucide-react@1.92.0
+  - storybook@11.0.6
+  - vite-plugin-storybook-nextjs@11.0.6
 permissions:
   "@prisma/client":
     build: true

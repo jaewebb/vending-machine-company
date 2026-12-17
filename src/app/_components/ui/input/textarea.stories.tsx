@@ -1,6 +1,5 @@
-import { fn } from "storybook/test";
 import preview from "~/../.storybook/preview";
-
+import { ICONS } from "~/app/constants/icons";
 import { TextArea } from "./textarea";
 
 const meta = preview.meta({
@@ -11,22 +10,13 @@ const meta = preview.meta({
   },
   tags: ["autodocs"],
   argTypes: {
-    defaultValue: { control: "text" },
-    disabled: { control: "boolean" },
-    id: { control: "text" },
-    label: { control: "text" },
-    name: { control: "text" },
-    placeholder: { control: "text" },
+    icon: {
+      control: { type: "select" },
+      options: Object.keys(ICONS),
+      mapping: ICONS,
+    },
     required: { control: "boolean" },
-    size: { control: "select", options: ["sm", "md"] },
     value: { control: "text" },
-    onBlur: fn(),
-    onChange: fn(),
-    onFocus: fn(),
-  },
-  args: {
-    id: "testTextArea",
-    name: "testTextArea",
   },
 });
 

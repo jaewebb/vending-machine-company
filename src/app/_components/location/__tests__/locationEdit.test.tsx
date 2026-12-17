@@ -20,6 +20,23 @@ vi.mock("~/trpc/react", () => ({
   },
 }));
 
+vi.mock("@base-ui/react/toast", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@base-ui/react/toast")>();
+  return {
+    ...actual,
+    Toast: {
+      ...actual.Toast,
+      useToastManager: () => ({
+        toasts: [],
+        add: vi.fn(),
+        close: vi.fn(),
+        update: vi.fn(),
+        promise: vi.fn(),
+      }),
+    },
+  };
+});
+
 describe("Location Edit", () => {
   it("renders the page", async () => {
     render(<LocationEdit id={1} />);

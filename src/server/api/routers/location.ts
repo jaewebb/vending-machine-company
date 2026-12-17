@@ -94,11 +94,12 @@ export const locationRouter = createTRPCRouter({
     .mutation(async ({ ctx, input }) => {
       const { id } = input;
 
-      const { count } = await ctx.db.orm.public.VendingMachine.where({ locationId: id }).aggregate(
-        (agg) => ({
-          count: agg.count(),
-        }),
-      );
+      const { count } = await ctx.db.orm.public.VendingMachine.where({
+        locationId: id,
+        isDeleted: false,
+      }).aggregate((agg) => ({
+        count: agg.count(),
+      }));
 
       if (count > 0)
         throw new TRPCError({

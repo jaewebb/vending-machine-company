@@ -17,7 +17,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <LayoutWrapper>
       <PageWrapper>
-        <div className="flex flex-col w-full min-w-0 min-h-0 overflow-hidden bg-primary-gradient">
+        <div className="flex flex-col w-full min-w-0 min-h-0 overflow-hidden bg-gradient">
           <MainWrapper>{children}</MainWrapper>
         </div>
       </PageWrapper>

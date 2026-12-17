@@ -1,91 +1,93 @@
 "use client";
 
-import { type ComponentPropsWithoutRef, type ReactNode, useId } from "react";
+import { Button as BaseButton } from "@base-ui/react/button";
+
+import type { ReactNode } from "react";
 import { tv } from "tailwind-variants";
 
-interface ButtonProps {
+export interface ButtonProps {
   icon?: ReactNode;
   iconPosition?: "left" | "right";
-  kind?: "default" | "iconOnly" | "transparent" | "disabled";
+  kind?: "default" | "iconOnly" | "outline" | "transparent";
   label: string;
-  size?: "sm" | "md";
-  type?: "button" | "submit" | "reset";
+  height?: "sm" | "md";
 }
 
 const button = tv({
-  base: "flex justify-center items-center gap-2 rounded-sm transition",
+  base: `
+    flex justify-center items-center gap-2 rounded-sm transition
+    data-disabled:cursor-not-allowed
+  `,
   variants: {
     kind: {
-      default: "bg-button-primary hover:bg-button-primary-hover text-button-primary-foreground",
-      disabled: "bg-button-primary-disabled text-button-primary-foreground",
-      iconOnly: "text-button-primary hover:text-button-primary-hover",
-      transparent: "hover:bg-button-transparent-hover",
+      default: `
+        bg-button hover:bg-button-hover text-button-foreground
+        data-disabled:text-button-disabled-foreground data-disabled:bg-button-disabled
+      `,
+      iconOnly: "",
+      outline: `
+      text-button bg-transparent
+        border border-button
+        hover:border-button-hover hover:text-button-hover
+        data-disabled:text-button-disabled
+      `,
+      transparent: " not-data-disabled:hover:bg-button-transparent-hover",
     },
-    size: {
+    height: {
       sm: "text-sm",
       md: "",
     },
   },
   compoundVariants: [
     {
-      kind: ["default", "disabled"],
-      size: "md",
-      class: "px-4 py-2",
+      kind: ["default", "outline"],
+      height: "md",
+      class: "lg:px-4 px-2 lg:py-2 py-1",
     },
     {
-      kind: ["default", "disabled"],
-      size: "sm",
+      kind: ["default", "outline"],
+      height: "sm",
       class: "px-2 py-1",
     },
     {
       kind: ["iconOnly"],
-      size: "md",
+      height: "md",
       class: "p-4",
     },
     {
       kind: ["iconOnly"],
-      size: "sm",
+      height: "sm",
       class: "p-2",
     },
     {
       kind: ["transparent"],
       class: "px-2 py-1",
     },
+    {
+      kind: ["iconOnly", "transparent"],
+      class:
+        "text-button not-data-disabled:hover:text-button-hover data-disabled:text-button-hover",
+    },
   ],
   defaultVariants: {
     kind: "default",
-    size: "md",
+    height: "md",
   },
 });
 
 export function Button({
   icon,
   iconPosition = "right",
-  id,
   kind = "default",
   label,
-  name,
-  size = "md",
-  type = "button",
-  onClick,
+  height = "md",
   ...props
-}: ButtonProps & ComponentPropsWithoutRef<"button">) {
-  const uid = useId();
-
+}: ButtonProps & BaseButton.Props) {
   return (
-    <button
-      aria-disabled={kind === "disabled"}
-      aria-label={kind === "iconOnly" ? label : undefined}
-      className={button({ kind, size })}
-      id={id ?? uid}
-      name={name}
-      onClick={kind === "disabled" ? () => {} : onClick}
-      type={type}
-      {...props}
-    >
+    <BaseButton className={button({ height, kind })} {...props}>
       {iconPosition === "left" && icon}
-      {kind !== "iconOnly" && label}
+      <span className={kind === "iconOnly" ? "sr-only" : ""}>{label}</span>
       {iconPosition === "right" && icon}
-    </button>
+    </BaseButton>
   );
 }
