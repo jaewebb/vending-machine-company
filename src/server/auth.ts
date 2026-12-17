@@ -6,4 +6,5 @@ export const auth = betterAuth({
     connectionString: process.env.DATABASE_URL_UNPOOLED,
   }),
   emailAndPassword: { enabled: true },
+  trustedOrigins: ["http://localhost:3000", "http://192.168.1.88:3000"],
 });
