@@ -5,12 +5,15 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import type { ReactNode } from "react";
 import { tv } from "tailwind-variants";
 
+import Link from "next/link";
+
 export interface ButtonProps {
+  height?: "sm" | "md";
+  href?: string;
   icon?: ReactNode;
   iconPosition?: "left" | "right";
   kind?: "default" | "iconOnly" | "outline" | "transparent";
   label: string;
-  height?: "sm" | "md";
 }
 
 const button = tv({
@@ -76,6 +79,7 @@ const button = tv({
 });
 
 export function Button({
+  href,
   icon,
   iconPosition = "right",
   kind = "default",
@@ -83,7 +87,13 @@ export function Button({
   height = "md",
   ...props
 }: ButtonProps & BaseButton.Props) {
-  return (
+  return href ? (
+    <Link className={button({ height, kind })} href={href}>
+      {iconPosition === "left" && icon}
+      <span className={kind === "iconOnly" ? "sr-only" : ""}>{label}</span>
+      {iconPosition === "right" && icon}
+    </Link>
+  ) : (
     <BaseButton className={button({ height, kind })} {...props}>
       {iconPosition === "left" && icon}
       <span className={kind === "iconOnly" ? "sr-only" : ""}>{label}</span>

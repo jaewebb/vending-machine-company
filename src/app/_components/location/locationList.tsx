@@ -3,7 +3,6 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { Toast as BaseToast } from "@base-ui/react/toast";
 import { Pencil, Plus, Trash } from "lucide-react";
-import Link from "next/link";
 import { DeleteModal } from "~/app/_components/deleteModal";
 import { LocationModal } from "~/app/_components/location/locationModal";
 import { Button } from "~/app/_components/ui/button/button";
@@ -91,9 +90,7 @@ export function LocationList() {
         {
           key: "edit",
           value: (
-            <Link aria-label="Edit location" href={`/location/${l.id}`}>
-              <Button height="sm" icon={<Pencil size={18} />} kind="iconOnly" label="Edit" />
-            </Link>
+            <Button height="sm" href={`/location/${l.id}`} icon={<Pencil size={18} />} kind="iconOnly" label="Edit location" />
           ),
         },
         {

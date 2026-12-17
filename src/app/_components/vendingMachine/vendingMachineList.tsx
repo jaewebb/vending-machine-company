@@ -131,9 +131,7 @@ export function VendingMachineList() {
         {
           key: "edit",
           value: (
-            <Link aria-label="Edit vending machine" href={`/vendingMachine/${vm.id}`}>
-              <Button height="sm" icon={<Pencil size={18} />} kind="iconOnly" label="Edit" />
-            </Link>
+            <Button height="sm" href={`/vendingMachine/${vm.id}`} icon={<Pencil size={18} />} kind="iconOnly" label="Edit vending machine" />
           ),
         },
         {
